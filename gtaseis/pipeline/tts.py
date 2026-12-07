@@ -4,7 +4,7 @@ src, outdir = sys.argv[1], sys.argv[2]
 s=open(src).read()
 blocks=re.findall(r'^## \[(.*?)\]\n(.*?)(?=^## |\Z)', s, flags=re.M|re.S)
 async def one(i,tags,text):
-    c=edge_tts.Communicate(text.strip(),"pt-BR-AntonioNeural",rate="+8%",boundary="WordBoundary")
+    c=edge_tts.Communicate(text.strip(),"pt-BR-AntonioNeural",rate=os.environ.get("RATE","+30%"),boundary="WordBoundary")
     words=[]
     with open(f"{outdir}/b{i:02d}.mp3","wb") as f:
         async for ch in c.stream():

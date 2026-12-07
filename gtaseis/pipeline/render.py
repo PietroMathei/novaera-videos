@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 # usage: render.py <workdir> <blocks.json dir> <imgmap.json|inline> <mode long|short> <out.mp4>
 work, ttsdir, mode, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-IMG = '/home/claude/gtav/img'
+IMG = os.environ.get('IMG','/home/claude/gtav/img')
 F = '/home/claude/fonts/'
 SFX = '/home/claude/gtav/sfx/'
 FPS = 30
@@ -72,36 +72,22 @@ words = []
 for i, b in enumerate(blocks):
     for a, c, w in b['words']:
         words.append([starts[i] + a, starts[i] + c, w])
-if mode == 'long':
-    caps, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) >= 4 or re.search(r'[.,!?:]$', w[2]):
-            caps.append([cur[0][0], cur[-1][1], ' '.join(x[2] for x in cur)]); cur = []
-    if cur: caps.append([cur[0][0], cur[-1][1], ' '.join(x[2] for x in cur)])
-    for k in range(len(caps) - 1):
-        caps[k][1] = min(max(caps[k][1] + 0.25, caps[k][1]), caps[k + 1][0])
-else:
-    caps = [[w[0], w[1], re.sub(r'[,.!?:]', '', w[2]).upper()] for w in words]
-    for k in range(len(caps) - 1):
-        caps[k][1] = caps[k + 1][0] if caps[k + 1][0] - caps[k][1] < 0.4 else caps[k][1] + 0.15
+caps = [[w[0], w[1], re.sub(r'[,.!?:]', '', w[2]).upper()] for w in words]
+for k in range(len(caps) - 1):
+    caps[k][1] = caps[k + 1][0] if caps[k + 1][0] - caps[k][1] < 0.4 else caps[k][1] + 0.15
 
-capfont = ImageFont.truetype(F + ('MontXB.ttf' if mode == 'long' else 'MontBlackIt.ttf'), 58 if mode == 'long' else 95)
+capfont = ImageFont.truetype(F + 'MontBlackIt.ttf', 78 if mode == 'long' else 95)
 capimg = {}
 def cap_layer(txt):
     if txt in capimg: return capimg[txt]
     d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
     bb = d.textbbox((0, 0), txt, font=capfont)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    if mode == 'long':
-        im = Image.new('RGBA', (tw + 40, th + 40), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
-        dd.text((20 - bb[0], 20 - bb[1]), txt, font=capfont, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
-    else:
-        pad = 26
-        im = Image.new('RGBA', (tw + 2 * pad, th + 2 * pad), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
-        dd.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 28, fill=(0, 0, 0, 140))
-        dd.text((pad - bb[0], pad - bb[1]), txt, font=capfont, fill=(242, 194, 27))
-        sx = int(im.width * 0.92); im = im.resize((sx, im.height))
+    pad = 26 if mode == 'short' else 22
+    im = Image.new('RGBA', (tw + 2 * pad, th + 2 * pad), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+    dd.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 28, fill=(0, 0, 0, 140))
+    dd.text((pad - bb[0], pad - bb[1]), txt, font=capfont, fill=(242, 194, 27))
+    sx = int(im.width * 0.92); im = im.resize((sx, im.height))
     capimg[txt] = im
     if len(capimg) > 50: capimg.pop(next(iter(capimg)))
     return im
@@ -115,10 +101,12 @@ wmpos = (W - wm.width - 30, 30) if mode == 'long' else ((W - wm.width) // 2, int
 
 # title card (long intro)
 title = None
-if mode == 'long':
+if mode == 'long' and os.environ.get('THUMB'):
+    title = Image.open(os.environ['THUMB']).convert('RGBA').resize((W, H), Image.LANCZOS)
+elif mode == 'long':
     tf = ImageFont.truetype(F + 'Pricedown.otf', 150); tf2 = ImageFont.truetype(F + 'Pricedown.otf', 230)
     title = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(title)
-    for txt, fnt, y, col in [('A HISTORIA DO', tf, 330, (255, 255, 255)), ('GTA V', tf2, 480, (242, 194, 27))]:
+    for txt, fnt, y, col in [(os.environ.get('T1','A HISTORIA DO'), tf, 330, (255, 255, 255)), (os.environ.get('T2','GTA V'), tf2, 480, (242, 194, 27))]:
         bb = td.textbbox((0, 0), txt, font=fnt)
         td.text(((W - (bb[2] - bb[0])) // 2 - bb[0], y), txt, font=fnt, fill=col, stroke_width=10, stroke_fill=(0, 0, 0))
 
@@ -157,13 +145,10 @@ for fr in range(N):
     while ci < len(caps) and caps[ci][1] <= t: ci += 1
     if ci < len(caps) and caps[ci][0] <= t < caps[ci][1] and not (title is not None and t < 3.2):
         cl = cap_layer(caps[ci][2])
-        if mode == 'short':
-            age = t - caps[ci][0]
-            if age < 0.1:
-                s = 0.85 + 1.5 * age; cl = cl.resize((max(1, int(cl.width * s)), max(1, int(cl.height * s))))
-            pos = ((W - cl.width) // 2, int(H * 0.72) - cl.height // 2)
-        else:
-            pos = ((W - cl.width) // 2, H - 150 - cl.height // 2)
+        age = t - caps[ci][0]
+        if age < 0.1:
+            sc = 0.85 + 1.5 * age; cl = cl.resize((max(1, int(cl.width * sc)), max(1, int(cl.height * sc))))
+        pos = ((W - cl.width) // 2, int(H * (0.72 if mode == 'short' else 0.82)) - cl.height // 2)
         frame.alpha_composite(cl, pos)
     frame.alpha_composite(wm, wmpos)
     arr = np.asarray(frame.convert('RGB'))
