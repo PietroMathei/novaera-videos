@@ -10,3 +10,11 @@ episodios_ese/*/mix*.wav
 episodios_ese/*/vo/
 episodios_ese/*/*.log
 formato_ese/vo/
+episodios/*/part*.mp4
+episodios/*/mix*.wav
+episodios/*/vo/
+episodios/*/*.log
+episodios/*/final.mp4
+episodios/*/parts.txt
+episodios/*/folha*.jpg
+episodios/*/q*.jpg
