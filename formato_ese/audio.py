@@ -86,24 +86,21 @@ for i, ln in enumerate(LINES):
 name = lambda s: getattr(s['fn'], '__qualname__', getattr(s['fn'], '__name__', ''))
 for k, s in enumerate(SHOTS):
     n = name(s); a = s['a']
-    if k > 0 and n != 'loop_end': add(sfx, whoosh(0.22, 0.18), a - 0.08)          # todo corte tem som
+    if k > 0 and n != 'loop_end' and s['line'] != SHOTS[k - 1]['line']: add(sfx, whoosh(0.22, 0.14), a - 0.08)  # só na troca de fala
     if n.startswith('s_dia'): add(sfx, slam(), a + 0.18, 0.9); add(sfx, pop(), a + 0.02)
     if n == 's_open': add(sfx, pop(), 0.0, 0.8); add(sfx, plim(), 0.05, 0.6)
     if n == 's_ctrl_insert':
-        for q in range(4): add(sfx, click(), a + 0.1 + q * 0.12)
+        add(sfx, click(), a + 0.1)
     if n == 's_radio': add(sfx, pop(), a + 0.5)
-    if n == 's_pipo_frozen': add(sfx, plim(), a + 0.05, 0.6)
-    if n == 's_upside': add(sfx, whoosh(0.35, 0.35), a + 0.02); add(sfx, pop(), a + 0.4)
+    if n == 's_upside': add(sfx, whoosh(0.35, 0.3), a + 0.02)
     if n == 's_tv_backwards': add(sfx, gameover(), a + (s['b'] - a) * 0.85)
     if n == 's_feijao': add(sfx, boing(), a + 0.3)
     if n == 's_lava_jump':
         add(sfx, boing(), a + 0.05); add(sfx, coin(), a + 0.25); add(sfx, fanfare(), a + 0.45)
     if n == 's_boss_roar': add(sfx, roar(), a + 0.1)
     if n == 's_eyes': add(sfx, thud(1.1), a + 0.02); add(sfx, plim(), a + 0.3, 0.5)
-    if n == 's_boss_blush': add(sfx, pop(), a + 0.05)
     if n == 's_boss_leaves': add(sfx, whoosh(0.8, 0.25), a + 0.3)
     if n == 's_ranking':
-        for q in range(5): add(sfx, click() * 2, a + q * 0.09)
         add(sfx, coin(), a + 0.55)
     if n == 's_crown': add(sfx, fanfare(), a + 0.05)
     if n == 's_3am': add(sfx, slam(), a + 0.35)
@@ -116,17 +113,17 @@ for k, s in enumerate(SHOTS):
 # todo respiro entre falas ganha um efeito (como nos vídeos de milhões: 'sempre tem música, efeito, alguma coisa')
 for i in range(len(LINES) - 1):
     g0, g1 = LINES[i]['speech_end'], LINES[i + 1]['start']
-    if g1 - g0 > 0.08: add(sfx, whoosh(min(0.45, g1 - g0 + 0.15), 0.16), g0 - 0.05)
+    if g1 - g0 > 0.3 and i % 2 == 0: add(sfx, whoosh(min(0.45, g1 - g0 + 0.15), 0.12), g0 - 0.05)
 mus = music()
 # ganho automático: entre as falas a trilha sobe pra ~4 dB abaixo da voz; debaixo da voz ela abaixa (som sempre cheio)
 rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 speech = np.concatenate([voice[int(l['start'] * SR):int(l['speech_end'] * SR)] for l in LINES])
-g_gap = rms(speech) * 0.8 / rms(mus)
+g_gap = rms(speech) * 0.56 / rms(mus)
 envv = np.convolve(np.abs(voice), np.ones(4800) / 4800, 'same')
 vact = np.clip(envv / 0.02, 0, 1)
 sm = np.convolve(vact, np.ones(9600) / 9600, 'same')      # transição suave (~0,2 s)
 gain = g_gap * (1 - 0.72 * sm)
-mix = voice * 1.0 + sfx * 0.75 + mus * gain
+mix = voice * 1.0 + sfx * 0.47 + mus * gain
 mix = np.clip(mix / max(1e-6, np.abs(mix).max()) * 0.9, -1, 1)
 raw = os.path.join(HERE, 'mix_raw.wav')
 with wave.open(raw, 'wb') as w:

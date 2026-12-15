@@ -16,7 +16,7 @@ Molde completo e testado: **"E se a sua vó virasse gamer?"** (44,7 s, 33 planos
 | mudanças na tela | ≥ 13 a cada 10 s | gringos: 13, nossos antigos: 4 |
 | rosto grande | 25–50% do tempo | gringos: até 1/3; nossos antigos: 0% |
 | 1º quadro | cabeça ≈ 40% da altura | é no 1º quadro que a pessoa decide |
-| queda de som entre falas | < 6 dB | nossos antigos caíam 10–16 dB (buraco) |
+| queda de som entre falas | < 9 dB | nossos antigos caíam 10–16 dB (buraco); trilha e efeitos ficam baixos |
 | loop | diferença < 6 | o vídeo recomeça sem a pessoa perceber |
 
 ## Como fazer um episódio novo

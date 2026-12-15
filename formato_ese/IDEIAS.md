@@ -1,7 +1,7 @@
 # Banco de ideias — formato "E se...?" (post das 12h)
 
 Formato: **pergunta = título = 1ª frase** → **Dia 1 a Dia 5** (cada dia mais absurdo) → **virada** (os papéis se invertem) → **"Comenta [PALAVRA]..."** com a mão do personagem digitando a palavra → último quadro emenda no primeiro.
-Duração: 45–60 s. Elenco: os bonecos do Nesta Cidade (Pipo é o "você" da história). Jogo sempre genérico: **Blocolândia** e **Blocoins** (nunca nome, logo ou boneco de jogo real).
+Duração: 45–60 s. **Variedade:** o formato NÃO é só de games — no máximo 1 em cada 4 episódios pode ter jogo; o resto é dia a dia, família, escola, trabalho, bichos, absurdos e saudade. Elenco: os bonecos do Nesta Cidade (Pipo é o "você" da história). Jogo sempre genérico: **Blocolândia** e **Blocoins** (nunca nome, logo ou boneco de jogo real).
 Cada linha: pergunta | escada dos 5 dias | virada | palavra do comentário. Marque `[usada AAAA-MM-DD]` no fim quando virar vídeo.
 
 ## Família + jogo / tecnologia
@@ -61,6 +61,7 @@ Cada linha: pergunta | escada dos 5 dias | virada | palavra do comentário. Marq
 
 ---
 ### Regras de ouro (não mudar)
+- **Som:** poucos efeitos (só nos momentos de piada e nas trocas de fala) e trilha baixa por baixo; a voz sempre na frente.
 - Cada dia tem **imagem própria** (cenário diferente) e **um evento novo a cada ~0,7 s**.
 - **Rosto grande** em até 1/3 do tempo; primeiro quadro já com a cabeça ocupando ~40% da tela.
 - **Sem silêncio** entre as falas (trilha + efeitos sempre por baixo).
