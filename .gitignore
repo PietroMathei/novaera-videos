@@ -1,1 +1,12 @@
 __pycache__/
+formato_ese/part*.mp4
+formato_ese/mix*.wav
+formato_ese/parts.txt
+formato_ese/*.log
+formato_ese/sel.jpg
+formato_ese/teste_vo_gamer.mp4
+episodios_ese/*/part*.mp4
+episodios_ese/*/mix*.wav
+episodios_ese/*/vo/
+episodios_ese/*/*.log
+formato_ese/vo/
