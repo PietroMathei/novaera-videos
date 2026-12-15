@@ -118,12 +118,12 @@ mus = music()
 # ganho automático: entre as falas a trilha sobe pra ~4 dB abaixo da voz; debaixo da voz ela abaixa (som sempre cheio)
 rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 speech = np.concatenate([voice[int(l['start'] * SR):int(l['speech_end'] * SR)] for l in LINES])
-g_gap = rms(speech) * 0.56 / rms(mus)
+g_gap = rms(speech) * 0.28 / rms(mus)
 envv = np.convolve(np.abs(voice), np.ones(4800) / 4800, 'same')
 vact = np.clip(envv / 0.02, 0, 1)
 sm = np.convolve(vact, np.ones(9600) / 9600, 'same')      # transição suave (~0,2 s)
 gain = g_gap * (1 - 0.72 * sm)
-mix = voice * 1.0 + sfx * 0.47 + mus * gain
+mix = voice * 1.0 + sfx * 0.2 + mus * gain
 mix = np.clip(mix / max(1e-6, np.abs(mix).max()) * 0.9, -1, 1)
 raw = os.path.join(HERE, 'mix_raw.wav')
 with wave.open(raw, 'wb') as w:

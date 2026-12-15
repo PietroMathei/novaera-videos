@@ -1,6 +1,6 @@
 """Mede o vídeo contra os alvos do formato (os números dos vídeos de milhões):
   ritmo  : coisas novas na tela a cada 10 s (alvo >= 13)      rosto : tempo com rosto grande (alvo 30–45%)
-  som    : maior queda de volume entre falas (alvo < 9 dB; trilha mais baixa a pedido do Pietro)     loop  : último quadro ~ primeiro (diferença < 6)
+  som    : maior queda de volume entre falas (alvo < 15 dB; trilha e efeitos BEM baixos a pedido do Pietro)     loop  : último quadro ~ primeiro (diferença < 6)
   duração: 45–60 s
 Uso: python3 medir.py video_final.mp4 [pasta_do_episodio (tem ep.py com build() e SHOTS com 'close')] [--nesta]
 --nesta: alvos do Nesta Cidade (duração 2min–3min, rosto 20–45%)."""
@@ -60,7 +60,7 @@ if __name__ == '__main__':
              rosto_grande_pct=round(rosto * 100, 1), primeiro_quadro_rosto='42% da altura',
              queda_som_max_db=round(qmax, 1), queda_som_media_db=round(qmed, 1), loop_diferenca=round(loop, 2))
     nesta = '--nesta' in sys.argv
-    alvo = dict(mudancas_por_10s=por10 >= 13, rosto_grande_pct=(20 if nesta else 25) <= rosto * 100 <= 50, queda_som_max_db=qmax < 9,
+    alvo = dict(mudancas_por_10s=por10 >= 13, rosto_grande_pct=(20 if nesta else 25) <= rosto * 100 <= 50, queda_som_max_db=qmax < 15,
                 loop_diferenca=loop < 6, duracao_s=(65 <= dur <= 185) if nesta else (44 <= dur <= 62))
     print(json.dumps(R, ensure_ascii=False, indent=1))
     print('OK' if all(alvo.values()) else 'FALHOU: ' + ', '.join(k for k, v in alvo.items() if not v))
