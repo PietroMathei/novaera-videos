@@ -19,7 +19,7 @@ Cada linha: pergunta | escada dos 5 dias | virada | palavra do comentário. Marq
 ## Mãe e o dia a dia
 11. E se a sua mãe achasse tudo na primeira olhada? | acha o controle → acha a meia → acha a prova escondida → acha o dinheiro que você perdeu em 2019 → acha o seu crush | ela acha você no esconde-esconde em 0,3 s | ACHEI
 12. E se a frase "em casa a gente conversa" virasse realidade? | (cena do mercado) → no ônibus → na festa → no jogo → no casamento | quem fala a frase agora é você | CASA
-13. E se a sua mãe contasse até três de verdade? | conta 1... → conta 2... → conta 2 e meio → 2 e três quartos → chega no 3 pela primeira vez na história | o 3 era um abraço | TRÊS
+13. E se a sua mãe contasse até três de verdade? | conta 1... → conta 2... → conta 2 e meio → 2 e três quartos → chega no 3 pela primeira vez na história | o 3 era um abraço | TRÊS [usada 2026-12-16 12h]
 14. E se a sua mãe tivesse um botão de pausa? | pausa a briga → pausa a novela → pausa a chuva → pausa o trânsito → pausa você saindo de casa sem casaco | ela pausa o tempo pra ficar mais com você | PAUSA
 15. E se a sua mãe fizesse a mala da viagem? | 3 malas pra 2 dias → leva o fogão → leva o vizinho → a mala tem um quarto inteiro → o carro não anda | ela era a única que lembrou do carregador | MALA
 16. E se a sua mãe fosse jurada de reality? | dá nota pro seu quarto → pro seu cabelo → pros seus amigos → pro namorado da tia → elimina o pai | ela te dá nota 10 sem você ver | NOTA
