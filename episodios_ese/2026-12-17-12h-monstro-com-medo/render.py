@@ -1,0 +1,96 @@
+"""Render do formato 'E se...?'. Uso: python3 render.py PARTE NPARTES  |  python3 render.py folha (1 quadro por plano)"""
+import sys, os, re, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+def _lib(h):
+    d = h
+    for _ in range(5):
+        if os.path.isdir(os.path.join(d, 'biblioteca')): return os.path.join(d, 'biblioteca')
+        d = os.path.dirname(d)
+    return os.path.join(h, '..', 'biblioteca')
+sys.path.insert(0, HERE); sys.path.insert(0, _lib(HERE))
+import numpy as np, cv2
+import ep
+from biblioteca import *
+from roteiro import KEYWORDS
+import lib_fx
+
+LINES, SHOTS, TOTAL = ep.build()
+KW = set(k.lower() for k in KEYWORDS)
+FPS = 30
+WORDS = []
+for ln in LINES:
+    ws = ln['words']; ends = set(); acc = 0
+    for sent in re.split(r'(?<=[.!?,:])\s+', ln['text'].replace('"', '')):
+        acc += len(sent.split()); ends.add(acc - 1)
+    for k, (w, a, b) in enumerate(ws):
+        clean = re.sub(r'[^\wà-úÀ-Ú]', '', w.lower())
+        wt = w.lower() + ('.' if (k in ends or k == len(ws) - 1) and w[-1:] not in '.,?!:' else '')
+        WORDS.append((wt, a, b + 0.05, clean in KW))
+CHUNKS = []; _cur = []
+for w in WORDS:
+    if _cur and (len(_cur) >= 3 or len(' '.join(x[0].rstrip('.') for x in _cur + [w])) > 15 or _cur[-1][0][-1:] in '.?!:,'):
+        CHUNKS.append(_cur); _cur = []
+    _cur.append(w)
+CHUNKS.append(_cur)
+
+def captions(img, gt, y=1520, size=84):
+    for i, ch in enumerate(CHUNKS):
+        a = ch[0][1]; b = ch[-1][2] + 0.15
+        if i + 1 < len(CHUNKS): b = min(b, CHUNKS[i + 1][0][1] - 0.01)
+        if a - 0.02 <= gt < b:
+            k = gt - a; sc = 0.75 + 0.25 * back_out(min(1, k / 0.12))
+            parts = [text_rgba(w[0].rstrip('.,').upper(), 'black', size, lib_fx.YEL if w[3] else CREAM, 10, INK, 2000) for w in ch]
+            gap = size * 0.28; tot = sum(p.shape[1] for p in parts) + gap * (len(parts) - 1)
+            sc = min(sc, 1000 / max(1, tot)); x = 540 - tot * sc / 2
+            for p in parts:
+                blit_rgba(img, p, x + p.shape[1] * sc / 2, y, sc); x += (p.shape[1] + gap) * sc
+            return
+
+def zoom(img, z):
+    if abs(z - 1) < 1e-3: return img
+    M = cv2.getRotationMatrix2D((540, 900), 0, z)
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+def frame(gt, caption=True):
+    img = np.zeros((H, W, 3), np.uint8)
+    sh = next((s for s in SHOTS if s['a'] <= gt < s['b']), SHOTS[-1])
+    tl = gt - sh['a']; D = sh['b'] - sh['a']
+    sh['fn'](img, tl, D, gt)
+    r = finish(img, gt, sh['style'])
+    if r is not None: img = r
+    # zoom-soco no corte (0,25 s): cada corte vira um 'evento' a mais
+    if sh['fn'] not in (ep.loop_end, ep.s_open) and tl < 0.25:
+        img = zoom(img, 1 + 0.07 * (1 - ease_out(tl / 0.25)))
+    # reenquadramento no meio de plano longo (jump cut de 12%): mais um 'evento' sem trocar de cena
+    if D > 1.1 and sh['fn'] not in (ep.loop_end, ep.s_open, ep.s_cta) and tl >= D * 0.5:
+        M = cv2.getRotationMatrix2D((540, 820 if sh['close'] else 900), 0, 1.12)
+        img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if caption and sh['fn'] not in (ep.s_cta, ep.loop_end) and sh['line'] != len(LINES) - 1:
+        captions(img, gt)
+    return img
+
+def render_range(f0, f1, out):
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for f in range(f0, f1):
+        p.stdin.write(frame(f / FPS).tobytes())
+    p.stdin.close(); p.wait()
+
+def folha(out=os.path.join(HERE, 'folha.jpg')):
+    T_ = []
+    for i, s in enumerate(SHOTS):
+        gt = s['a'] + (s['b'] - s['a']) * 0.6
+        im = frame(gt)
+        text(im, f"{i} {s['a']:.1f}s {'CLOSE' if s['close'] else ''}", 540, 80, 'black', 64, hexc('#ffd84a'), 9, INK)
+        T_.append(cv2.resize(im, (216, 384), interpolation=cv2.INTER_AREA))
+    while len(T_) % 8: T_.append(np.zeros_like(T_[0]))
+    g = np.vstack([np.hstack(T_[r:r + 8]) for r in range(0, len(T_), 8)])
+    cv2.imwrite(out, g[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'folha': folha(); print(len(SHOTS), 'planos', round(TOTAL, 2), 's'); sys.exit()
+    part, nparts = int(sys.argv[1]), int(sys.argv[2])
+    N = int(TOTAL * FPS)
+    f0 = N * part // nparts; f1 = N * (part + 1) // nparts
+    render_range(f0, f1, os.path.join(HERE, f'part{part}.mp4'))
+    print('ok', part, f0, f1)
