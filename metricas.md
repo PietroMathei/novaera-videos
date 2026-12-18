@@ -37,3 +37,5 @@ Comparar no dia 25/12 com a base acima: views por post, tempo médio assistido, 
 | 2026-12-15 18h | Nesta Cidade | A mochila que pesa | erro (limite) | 1329 | 55 | 427 | 27 | 0 |
 | 2026-12-16 12h | E se | E se a sua mãe contasse até três de verdade? | 1665 | 873 | 21 | 389 | 14 | 0 |
 | 2026-12-16 18h | Nesta Cidade | As pegadas de luz | sem post no Buffer | 1269 | 60 | 388 | 21 | 0 |
+| 2026-12-17 12h | E se | E se o monstro de baixo da cama tivesse medo de você? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
+| 2026-12-18 12h | E se | E se o gato da casa fosse o chefe da família? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
