@@ -19,7 +19,8 @@ def silabas(w):
     return max(1, len(re.findall(r'[aeiouáéíóúâêôãõàü]+', w)))
 
 out = []
-for i, (path, (spk, txt, gap)) in enumerate(zip(files, R.LINES)):
+for i, (path, L) in enumerate(zip(files, R.LINES)):
+    spk, txt, gap = L[:3]
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'])
     x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     env = np.convolve(np.abs(x), np.ones(480) / 480, 'same')

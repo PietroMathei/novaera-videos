@@ -1,0 +1,39 @@
+# Métricas e testes do Nova Era
+
+## Base (13/11 a 17/12/2026, dados do Buffer em 17/12)
+| canal | views por post (Buffer, dez) | tempo médio assistido | comentários |
+| --- | --- | --- | --- |
+| YouTube | 1.100–1.400 (quase sempre igual) | sem dado | 3 em 19 posts |
+| Instagram | Nesta Cidade 1.170–1.500 · E se 139 / 870 / 142 | Nesta 49–77 s (de ~150 s) · E se 15–21 s (de ~46 s) | 0 em 23 posts |
+| TikTok | Nesta Cidade 370–640 · E se 466 / 386 | Nesta 20–40 s · E se 10–14 s | 6 em 22 posts |
+
+Melhores de todos: YouTube 4.630 ("a sua sombra mostra o que você sente", 20/11) e 3.978 ("quem mente encolhe", 22/11).
+Os dois foram postados direto no app e o texto do post começava pela regra + reticências ("Nesta cidade, quem mente encolhe… mas o meu pai não parava de crescer.").
+
+### O que os números dizem
+1. **Comentário quase zero.** "Comenta [PALAVRA]" e perguntas de reflexão ("Qual muro você ainda pode derrubar?") não renderam comentário.
+   Os únicos posts com comentários pediam **um nome ou um número**: "Quantas horas você já deu pra ele hoje?" (8 no IG), "Escreve o nome de quem você pensou hoje" (4 no TikTok), "Quem faz chover em você?" (7 no IG).
+2. **0 seguidores novos no Instagram.** Quem assiste não segue.
+3. **YouTube travado em ~1.200–1.400.** É o público de teste de cada Short; nenhum vídeo recente passou disso.
+4. **"E se" rende menos que "Nesta Cidade" no Instagram e no TikTok** (poucos dados: 4 vídeos). Teste até 24/12 combinado com o Pietro.
+5. **4 posts não foram ao YouTube** ("daily posting limit for this channel has been reached"): 11/12 18h, 15/12 12h, 15/12 18h e 17/12 12h.
+
+## Teste de 18/12 a 24/12 (mesma voz grátis, mesmos 2 formatos, roteiros do doc)
+Mudanças:
+- **Texto-gancho na tela** nos 2,6 s iniciais (HOOK no roteiro.py, desenhado pelo render.py e repetido no quadro final, pra manter o loop).
+- **Ritmo por fala** na voz grátis (4º campo "lento" / "rapido" no LINES).
+- **Texto do post:** 1ª linha = o gancho da história (não "Todo mundo..."), pergunta que se responde com **um nome, um número ou um emoji**.
+- **Título do YouTube:** o gancho de curiosidade (até ~60 caracteres) + " #shorts", em vez do nome do episódio.
+- **Registro:** toda execução atualiza a tabela abaixo com os posts de 48 h atrás.
+
+Comparar no dia 25/12 com a base acima: views por post, tempo médio assistido, comentários e seguidores.
+
+## Posts (atualizado a cada execução; números de ~48 h depois)
+| data | formato | título | YT views | IG views | IG tempo médio (s) | TT views | TT tempo médio (s) | comentários (soma) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 12h | Nesta Cidade | (mesa de jantar) | 1136 | 1217 | 57 | 468 | 34 | 5 |
+| 2026-12-14 18h | Nesta Cidade | (o fio esticado) | 1061 | 1353 | 71 | 449 | 28 | 0 |
+| 2026-12-15 12h | E se | E se a sua vó virasse gamer? | erro (limite) | 139 | 16 | 466 | 10 | 0 |
+| 2026-12-15 18h | Nesta Cidade | A mochila que pesa | erro (limite) | 1329 | 55 | 427 | 27 | 0 |
+| 2026-12-16 12h | E se | E se a sua mãe contasse até três de verdade? | 1665 | 870 | 21 | 386 | 14 | 0 |
+| 2026-12-16 18h | Nesta Cidade | As pegadas de luz | ? | 1269 | 60 | 375 | 20 | 0 |

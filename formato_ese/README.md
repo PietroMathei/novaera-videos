@@ -41,3 +41,9 @@ Ajustes que resolvem quando falha: ritmo baixo → mais planos curtos, `fx4.punc
 - Catálogo visual: `biblioteca/catalogo_v4.jpg`.
 
 Ideias prontas: `IDEIAS.md` (39 perguntas com os 5 dias, a virada e a palavra). Nunca usar nome, logo ou boneco de jogo real.
+
+## Novidades de 17/12 (valem para os dois formatos)
+- `HOOK = '...'` no roteiro.py: texto-gancho de curiosidade (até ~60 caracteres, 2 linhas) que aparece numa caixa clara nos 2,6 s iniciais e no quadro final (o loop continua perfeito). Ele não repete a 1ª fala: promete o que vai acontecer ("Ele parou de ensinar… e a árvore dele começou a morrer."). No "E se", o ese_title já faz esse papel: deixe `HOOK = ''`.
+- Ritmo por fala na voz grátis: 4º campo opcional em LINES, `"lento"` (emoção, revelação, lição) ou `"rapido"` (correria, piada, susto).
+- O render.py daqui serve para os dois formatos (no Nesta Cidade, copie-o para o episódio). Ele faz reenquadramento duplo em planos acima de 1,9 s e só esconde a legenda da última fala quando há WORD (o CTA do "E se").
+- Etiquetas (`label_pop`) sempre inteiras dentro da tela: centro entre x = 300 e 780 para textos longos. No s_open, a etiqueta da regra fica acima de y = 1150, porque a caixa do gancho ocupa y ≈ 1200–1390.

@@ -1,4 +1,4 @@
-"""Render do formato 'E se...?'. Uso: python3 render.py PARTE NPARTES  |  python3 render.py folha (1 quadro por plano)"""
+"""Render (E se e Nesta Cidade) 'E se...?'. Uso: python3 render.py PARTE NPARTES  |  python3 render.py folha (1 quadro por plano)"""
 import sys, os, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 def _lib(h):
@@ -12,6 +12,14 @@ import numpy as np, cv2
 import ep
 from biblioteca import *
 from roteiro import KEYWORDS
+try:
+    from roteiro import HOOK
+except ImportError:
+    HOOK = ''
+try:
+    from roteiro import WORD as _WORD
+except ImportError:
+    _WORD = ''
 import lib_fx
 
 LINES, SHOTS, TOTAL = ep.build()
@@ -46,6 +54,16 @@ def captions(img, gt, y=1520, size=84):
                 blit_rgba(img, p, x + p.shape[1] * sc / 2, y, sc); x += (p.shape[1] + gap) * sc
             return
 
+def hook_text(img, a=1.0, y=1290):
+    """texto-gancho de curiosidade nos 2,6 s iniciais (e no quadro final, pra manter o loop)."""
+    if not HOOK or a <= 0.01: return
+    rgba = text_rgba(HOOK.upper(), 'black', 62, INK, 0, INK, 900)
+    h, w = rgba.shape[:2]
+    lay = img.copy()
+    rrect(lay, ID, 540 - w / 2 - 34, y - h / 2 - 26, 540 + w / 2 + 34, y + h / 2 + 26, 26, CREAM, INK, 7)
+    blit_rgba(lay, rgba, 540, y, 1.0)
+    img[:] = (img.astype(np.float32) * (1 - a) + lay.astype(np.float32) * a).astype(np.uint8)
+
 def zoom(img, z):
     if abs(z - 1) < 1e-3: return img
     M = cv2.getRotationMatrix2D((540, 900), 0, z)
@@ -62,10 +80,15 @@ def frame(gt, caption=True):
     if sh['fn'] not in (ep.loop_end, ep.s_open) and tl < 0.25:
         img = zoom(img, 1 + 0.07 * (1 - ease_out(tl / 0.25)))
     # reenquadramento no meio de plano longo (jump cut de 12%): mais um 'evento' sem trocar de cena
-    if D > 1.1 and sh['fn'] not in (ep.loop_end, ep.s_open, ep.s_cta) and tl >= D * 0.5:
-        M = cv2.getRotationMatrix2D((540, 820 if sh['close'] else 900), 0, 1.12)
+    zf = 1.0
+    if D > 1.9: zf = 1.0 if tl < D / 3 else (1.09 if tl < 2 * D / 3 else 1.16)
+    elif D > 1.1 and tl >= D * 0.5: zf = 1.12
+    if zf > 1 and sh['fn'] not in (ep.loop_end, ep.s_open, ep.s_cta):
+        M = cv2.getRotationMatrix2D((540, 820 if sh['close'] else 900), 0, zf)
         img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    if caption and sh['fn'] not in (ep.s_cta, ep.loop_end) and sh['line'] != len(LINES) - 1:
+    if sh['fn'] is ep.loop_end: hook_text(img, 1.0)
+    elif gt < 2.7: hook_text(img, 1.0 if gt < 2.4 else 1 - (gt - 2.4) / 0.3)
+    if caption and sh['fn'] not in (ep.s_cta, ep.loop_end) and not (_WORD and sh['line'] == len(LINES) - 1):
         captions(img, gt)
     return img
 
