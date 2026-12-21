@@ -28,6 +28,13 @@ Mudanças:
 
 Comparar no dia 25/12 com a base acima: views por post, tempo médio assistido, comentários e seguidores.
 
+## Fórmula nova (a partir de 21/12 18h; encerra o teste de 18 a 24/12)
+Decisão do Pietro em 21/12: sem a comédia "E se...?", só emoção em família. 22/12 ainda tem 2 vídeos (12h e 18h); de 23/12 em diante, 1 por dia às 18h.
+- 90 a 110 s; abre na cena mais forte; escolha de dois lados entre 5 e 12 s; regra mágica em uma frase; "manda pra quem..." perto dos 45 s; loop.
+- Voz CapCut nos 3 primeiros (se o áudio chegar): 2112-18, 2212-12, 2212-18.
+- Base de comparação (Instagram, mediana): Nesta Cidade 1.307 views (20 vídeos, 07 a 20/12); E se 344 views (6 vídeos).
+- Metas: 3 comentários por vídeo e mais de 2 compartilhamentos. Balanços: 24/12 (3 vídeos) e 29/12 (7 dias).
+
 ## Posts (atualizado a cada execução; números de ~48 h depois)
 | data | formato | título | YT views | IG views | IG tempo médio (s) | TT views | TT tempo médio (s) | comentários (soma) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -43,4 +50,5 @@ Comparar no dia 25/12 com a base acima: views por post, tempo médio assistido, 
 | 2026-12-18 18h | Nesta Cidade | Os potes dos sonhos | erro (limite) | 174 | 33 | 116 | 11 | 0 |
 | 2026-12-19 12h | E se | E se o seu tio do pavê virasse comediante? | 1258 | 275 | 18 | 206 | 9 | 0 |
 | 2026-12-19 18h | Nesta Cidade | A campainha que toca sozinha | não agendado (limite 1/dia do Buffer no YouTube) | pendente | pendente | pendente | pendente | pendente |
+| 2026-12-21 12h | E se | E se a geladeira da sua casa falasse? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
 | 2026-12-20 12h | E se | E se o seu pai voltasse a ter dez anos? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
