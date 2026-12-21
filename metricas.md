@@ -41,5 +41,6 @@ Comparar no dia 25/12 com a base acima: views por post, tempo médio assistido, 
 | 2026-12-17 18h | Nesta Cidade | As árvores do vô | 1149 | 840 | 52 | 405 | 20 | 0 |
 | 2026-12-18 12h | E se | E se o gato da casa fosse o chefe da família? | erro (limite) | 410 | 17 | 458 | 10 | 0 |
 | 2026-12-18 18h | Nesta Cidade | Os potes dos sonhos | erro (limite) | 174 | 33 | 116 | 11 | 0 |
+| 2026-12-19 12h | E se | E se o seu tio do pavê virasse comediante? | 1258 | 275 | 18 | 206 | 9 | 0 |
 | 2026-12-19 18h | Nesta Cidade | A campainha que toca sozinha | não agendado (limite 1/dia do Buffer no YouTube) | pendente | pendente | pendente | pendente | pendente |
 | 2026-12-20 12h | E se | E se o seu pai voltasse a ter dez anos? | erro (limite) | pendente | pendente | pendente | pendente | pendente |

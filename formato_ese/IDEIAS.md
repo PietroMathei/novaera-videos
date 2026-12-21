@@ -52,7 +52,7 @@ Cada linha: pergunta | escada dos 5 dias | virada | palavra do comentário. Marq
 33. E se o gato da casa fosse o chefe da família? | escolhe o sofá → escolhe o jantar → escolhe a novela → manda o pai pro quintal → assina os documentos | ele só queria carinho | MIAU
 34. E se a vizinha fofoqueira trabalhasse na TV? | jornal da janela → furo da rua → entrevista o carteiro → ao vivo do portão → ganha prêmio | ela descobre que a fofoca era sobre ela | FOFOCA
 35. E se o seu tio do pavê virasse comediante? | "é pavê ou pacomê?" na ceia → no velório → no stand-up → na TV → em Hollywood | o único que ri é você | PAVÊ
-36. E se a geladeira falasse? | reclama da porta aberta → conta quem pegou o pudim → chama a mãe → faz greve → exige férias | ela só queria a família na mesa | PUDIM
+36. E se a geladeira falasse? | reclama da porta aberta → conta quem pegou o pudim → chama a mãe → faz greve → exige férias | ela só queria a família na mesa | PUDIM `[usada 2026-12-21 12h]`
 
 ## Saudade e gratidão (virada emocional)
 37. E se a sua mãe tivesse um dia de folga de ser mãe? | dorme até meio-dia → vai ao salão → toma sorvete sozinha → liga pra amiga → às 18h volta correndo | ela sentiu saudade de você antes do almoço | FOLGA
