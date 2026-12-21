@@ -36,8 +36,8 @@ Decisão do Pietro em 21/12: sem a comédia "E se...?", só emoção em família
 - Metas: 3 comentários por vídeo e mais de 2 compartilhamentos. Balanços: 24/12 (3 vídeos) e 29/12 (7 dias).
 
 ## Posts (atualizado a cada execução; números de ~48 h depois)
-| data | formato | título | YT views | IG views | IG tempo médio (s) | TT views | TT tempo médio (s) | comentários (soma) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| data | formato | título | YT views | IG views | IG tempo médio (s) | TT views | TT tempo médio (s) | comentários (soma) | IG compart. / salvos | voz |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 12h | Nesta Cidade | (mesa de jantar) | 1136 | 1217 | 57 | 468 | 34 | 5 |
 | 2026-12-14 18h | Nesta Cidade | (o fio esticado) | 1061 | 1353 | 71 | 449 | 28 | 0 |
 | 2026-12-15 12h | E se | E se a sua vó virasse gamer? | erro (limite) | 139 | 16 | 466 | 10 | 0 |
@@ -48,7 +48,9 @@ Decisão do Pietro em 21/12: sem a comédia "E se...?", só emoção em família
 | 2026-12-17 18h | Nesta Cidade | As árvores do vô | 1149 | 840 | 52 | 405 | 20 | 0 |
 | 2026-12-18 12h | E se | E se o gato da casa fosse o chefe da família? | erro (limite) | 410 | 17 | 458 | 10 | 0 |
 | 2026-12-18 18h | Nesta Cidade | Os potes dos sonhos | erro (limite) | 174 | 33 | 116 | 11 | 0 |
-| 2026-12-19 12h | E se | E se o seu tio do pavê virasse comediante? | 1258 | 275 | 18 | 206 | 9 | 0 |
-| 2026-12-19 18h | Nesta Cidade | A campainha que toca sozinha | não agendado (limite 1/dia do Buffer no YouTube) | pendente | pendente | pendente | pendente | pendente |
+| 2026-12-19 12h | E se | E se o seu tio do pavê virasse comediante? | 1258 | 275 | 18 | 206 | 9 | 0 | 1 / 0 | grátis |
+| 2026-12-19 18h | Nesta Cidade | A campainha que toca sozinha | não agendado (limite 1/dia do Buffer no YouTube) | 1304 | 75 | 309 | 19 | 0 | 0 / 0 | grátis |
 | 2026-12-21 12h | E se | E se a geladeira da sua casa falasse? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
 | 2026-12-20 12h | E se | E se o seu pai voltasse a ter dez anos? | erro (limite) | pendente | pendente | pendente | pendente | pendente |
+| 2026-12-20 18h | Nesta Cidade | Os abraços no casaco | pendente | pendente | pendente | pendente | pendente | pendente | pendente | grátis |
+| 2026-12-21 18h | Nesta Cidade (fórmula nova) | Um pedaço de bolo só | pendente | pendente | pendente | pendente | pendente | pendente | pendente | grátis |
