@@ -54,3 +54,4 @@ Decisão do Pietro em 21/12: sem a comédia "E se...?", só emoção em família
 | 2026-12-20 12h | E se | E se o seu pai voltasse a ter dez anos? | erro (limite) | 1198 | 20 | 503 | 10 | 0 | 1 / 0 | grátis |
 | 2026-12-20 18h | Nesta Cidade | Os abraços no casaco | 1079 | 1322 | 50 | 435 | 17 | 1 | 0 / 1 | grátis |
 | 2026-12-21 18h | Nesta Cidade (fórmula nova) | Um pedaço de bolo só | pendente | pendente | pendente | pendente | pendente | pendente | pendente | grátis |
+| 2026-12-22 12h | Nesta Cidade (fórmula nova) | As letras que fogem | erro (limite) | pendente | pendente | pendente | pendente | pendente | pendente | grátis |
