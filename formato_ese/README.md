@@ -68,3 +68,4 @@ Exemplo pronto, copie dele: `episodios/2026-12-25-12h-luz-da-varanda/ep.py` (5 p
 - **Trocar de pose no meio do plano:** passe `pose0` (a anterior) e `pose_t` (segundos desde a troca).
 - **Cenário vivo:** todo cenário tem pelo menos 2 coisas se mexendo (cortina, lâmpada, chuva, folhas, estrelas), e o fundo usa `cam.layer(0.4)`.
 - O texto-gancho agora fica em cima (y = 300), pra não tapar a boca. No `--nesta`, o ritmo mínimo do medir.py caiu de 13 para 8 mudanças a cada 10 s, porque os pulos de câmera saíram.
+- Conferir a física: copie `strip.py` para o episódio e rode `python3 strip.py s.jpg 13.0 13.1 13.2 ...` (monta uma tira com os quadros desses segundos).
