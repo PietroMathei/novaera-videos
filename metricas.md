@@ -35,6 +35,10 @@ Decisão do Pietro em 21/12: sem a comédia "E se...?", só emoção em família
 - Base de comparação (Instagram, mediana): Nesta Cidade 1.307 views (20 vídeos, 07 a 20/12); E se 344 views (6 vídeos).
 - Metas: 3 comentários por vídeo e mais de 2 compartilhamentos. Balanços: 24/12 (3 vídeos) e 29/12 (7 dias).
 
+### Mudança de 24/12 (decisão do Pietro)
+Todo vídeo volta a abrir por **"Nesta cidade, [regra]"** (vale a partir de 25/12). Os 4 que abriram pela cena, medidos em 24/12, fizeram no Instagram 213, 552, 140 e 133 views, contra ~1.300 dos Nesta Cidade de 07 a 20/12, que eram mais longos (~150 s).
+Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a causa não está provada.
+
 ## Posts (atualizado a cada execução; números de ~48 h depois)
 | data | formato | título | YT views | IG views | IG tempo médio (s) | TT views | TT tempo médio (s) | comentários (soma) | IG compart. / salvos | voz |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
