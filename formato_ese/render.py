@@ -1,5 +1,5 @@
 """Render (E se e Nesta Cidade) 'E se...?'. Uso: python3 render.py PARTE NPARTES  |  python3 render.py folha (1 quadro por plano)"""
-import sys, os, re, subprocess
+import sys, os, re, subprocess, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 def _lib(h):
     d = h
@@ -21,8 +21,27 @@ try:
 except ImportError:
     _WORD = ''
 import lib_fx
+CH = sys.modules['chibi']
 
 LINES, SHOTS, TOTAL = ep.build()
+
+# ---- boca seguindo a voz de verdade: volume de cada fala, suavizado (sobe rápido, desce macio) ----
+import wave
+ENV = {}
+def _env(i):
+    if i not in ENV:
+        p = os.path.join(HERE, 'vo', f'{i:02d}.wav')
+        with wave.open(p) as w:
+            sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        n = sr // 100; m = len(x) // n; e = np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(1)); e = e / (np.percentile(e, 92) + 1e-6)
+        o = []; v = 0.0
+        for q in np.clip(e, 0, 1): v += (q - v) * (0.45 if q > v else 0.22); o.append(v)
+        ENV[i] = np.array(o)
+    return ENV[i]
+def boca(gt, line):
+    e = _env(line); k = int((gt - LINES[line]['start'] + 0.065 * (not EXTERNA)) * 100)
+    return float(e[k]) if 0 <= k < len(e) else 0.0
+EXTERNA = not os.path.exists(os.path.join(HERE, 'vo', '00.mp3'))     # o gen_voz.py deixa mp3; vozes_externas.py não
 KW = set(k.lower() for k in KEYWORDS)
 FPS = 30
 WORDS = []
@@ -54,7 +73,7 @@ def captions(img, gt, y=1520, size=84):
                 blit_rgba(img, p, x + p.shape[1] * sc / 2, y, sc); x += (p.shape[1] + gap) * sc
             return
 
-def hook_text(img, a=1.0, y=1290):
+def hook_text(img, a=1.0, y=300):
     """texto-gancho de curiosidade nos 2,6 s iniciais (e no quadro final, pra manter o loop)."""
     if not HOOK or a <= 0.01: return
     rgba = text_rgba(HOOK.upper(), 'black', 62, INK, 0, INK, 900)
@@ -69,23 +88,30 @@ def zoom(img, z):
     M = cv2.getRotationMatrix2D((540, 900), 0, z)
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
-def frame(gt, caption=True):
+FUSAO = 0.2      # segundos de fusão macia na troca de fala
+def desenha(sh, gt):
+    """desenha um plano com a câmera fluida: aproxima devagar e sem degrau, com um respiro mínimo de mão."""
     img = np.zeros((H, W, 3), np.uint8)
-    sh = next((s for s in SHOTS if s['a'] <= gt < s['b']), SHOTS[-1])
     tl = gt - sh['a']; D = sh['b'] - sh['a']
+    CH.MOUTH = boca(gt, sh['line'])
     sh['fn'](img, tl, D, gt)
     r = finish(img, gt, sh['style'])
     if r is not None: img = r
-    # zoom-soco no corte (0,25 s): cada corte vira um 'evento' a mais
-    if sh['fn'] not in (ep.loop_end, ep.s_open) and tl < 0.25:
-        img = zoom(img, 1 + 0.07 * (1 - ease_out(tl / 0.25)))
-    # reenquadramento no meio de plano longo (jump cut de 12%): mais um 'evento' sem trocar de cena
-    zf = 1.0
-    if D > 1.9: zf = 1.0 if tl < D / 3 else (1.09 if tl < 2 * D / 3 else 1.16)
-    elif D > 1.1 and tl >= D * 0.5: zf = 1.12
-    if zf > 1 and sh['fn'] not in (ep.loop_end, ep.s_open, ep.s_cta):
-        M = cv2.getRotationMatrix2D((540, 820 if sh['close'] else 900), 0, zf)
-        img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if sh['fn'] in (ep.loop_end, ep.s_open, ep.s_cta): return img
+    entra = 0.045 * (1 - ease_out(tl / 0.45))                     # chega no corte e assenta
+    k = SHOTS.index(sh); u = ease_io(tl / max(D, 0.1))
+    anda = min(0.085, 0.03 * D) * (u if k % 3 else 1 - u)          # aproxima (2 de 3) ou afasta, sempre contínuo
+    dx = 3.0 * math.sin(gt * 0.9) + 1.5 * math.sin(gt * 1.7 + 1); dy = 2.5 * math.sin(gt * 1.1 + 2)
+    M = cv2.getRotationMatrix2D((540, 820 if sh['close'] else 900), 0, 1.012 + entra + anda)
+    M[0, 2] += dx; M[1, 2] += dy
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+def frame(gt, caption=True):
+    sh = next((s for s in SHOTS if s['a'] <= gt < s['b']), SHOTS[-1])
+    tl = gt - sh['a']; img = desenha(sh, gt); k = SHOTS.index(sh)
+    if k and tl < FUSAO and sh['fn'] is not ep.loop_end and sh['line'] != SHOTS[k - 1]['line']:
+        a = ease_io((tl + 1 / FPS) / (FUSAO + 1 / FPS))
+        img = cv2.addWeighted(img, a, desenha(SHOTS[k - 1], gt), 1 - a, 0)
     if sh['fn'] is ep.loop_end: hook_text(img, 1.0)
     elif gt < 2.7: hook_text(img, 1.0 if gt < 2.4 else 1 - (gt - 2.4) / 0.3)
     if caption and sh['fn'] not in (ep.s_cta, ep.loop_end) and not (_WORD and sh['line'] == len(LINES) - 1):

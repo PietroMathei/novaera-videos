@@ -23,6 +23,20 @@ DEFAULTS = dict(skin='media', hair='spiky', hair_col='castanho', shirt='#3fa7b0'
 
 def _c(v): return hexc(v) if isinstance(v, str) else v
 
+# ---- fluidez (dez/2026) ----
+MOUTH = None      # 0..1: abertura da boca vinda do volume da voz (o render.py preenche a cada quadro); None = boca automática
+FLUID = True      # False volta ao movimento antigo
+def _settle(t, d=0.42):
+    """0->1 com leve passada do ponto e acomodação: os braços CHEGAM na pose em vez de nascer nela."""
+    return back_out(clamp(t / d), 1.25) if FLUID else 1.0
+def _lid(t, seed):
+    """piscada com a pálpebra descendo e subindo (1 = aberto, 0 = fechado)."""
+    u = (t + seed * 0.71 + 1.0) % 3.3
+    return 1 - math.sin(math.pi * u / 0.2) if u < 0.2 else 1.0
+def _boca(t):
+    if MOUTH is not None: return MOUTH
+    return clamp(0.5 + 0.38 * math.sin(t * 15) + 0.22 * math.sin(t * 9.3 + 1))
+
 def _hl(img, cam, a, b, col, w, side=-1):
     """soft highlight stripe along a limb (cel shading like the references)."""
     dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy) + 1e-6
@@ -30,7 +44,25 @@ def _hl(img, cam, a, b, col, w, side=-1):
     o = w * 0.22
     line(img, cam, (a[0] + nx * o + dx * 0.12, a[1] + ny * o + dy * 0.12), (b[0] + nx * o - dx * 0.12, b[1] + ny * o - dy * 0.12), lerpc(col, CREAM, 0.32), max(1.5, w * 0.2))
 
-def chibi(img, cam, x, y, s, t, **o):
+def chibi(img, cam, x, y, s, t, up=0.0, squash=0.0, lean=0.0, sombra=True, **o):
+    """boneco com peso. up = altura do pé acima do chão (px); squash > 0 amassa, < 0 estica; lean = inclinação.
+    Troca de pose no meio do plano: pose0 = pose anterior, pose_t = segundos desde a troca."""
+    if not FLUID: return _chibi(img, cam, x, y, s, t, **o)
+    import lib_motion as M
+    pose = o.get('pose', 'idle')
+    if pose == 'jump': u_, q_ = M.salto(t % 1.0, 110 * s, s); up += u_; squash += q_
+    if pose in ('run', 'walk'): lean += (0.13 if pose == 'run' else 0.045) * o.get('dir', 1)
+    if t > 0: lean += 0.035 * math.exp(-t * 4.5) * math.sin(t * 15); squash += 0.03 * math.exp(-t * 6) * math.cos(t * 17)
+    if sombra and o.get('pose') != 'sit':
+        k = clamp(1 - up / (420 * s)); r = 95 * s * (0.55 + 0.45 * k); c = cam.p(x, y + 10 * s); w = r * cam.z * 1.2
+        alpha_draw(img, lambda L, sh: poly(L, sh(cam), ellipse_pts(x, y + 16 * s, r, r * 0.2), INK), 0.30 * k, (c[0] - w, c[1] - w * 0.6, c[0] + w, c[1] + w * 0.6))
+    cf = CamF(cam, x, y, squash, lean, up)
+    a = _chibi(img, cf, x, y, s, t, **o)
+    r = dict(a); r['raw'] = a; r['cam'] = cf; r['head'] = cf.loc(*a['head']); r['chest'] = cf.loc(*a['chest']); r['mouth'] = cf.loc(*a['mouth'])
+    r['hands'] = tuple(cf.loc(*h) for h in a['hands'])
+    return r
+
+def _chibi(img, cam, x, y, s, t, **o):
     O = dict(DEFAULTS); O.update(o)
     skin = _c(SKINS.get(O['skin'], O['skin'])); hc = _c(HAIRC.get(O['hair_col'], O['hair_col']))
     shirt = _c(O['shirt']); pants = _c(O['pants']); shoes = _c(O['shoes'])
@@ -42,7 +74,7 @@ def chibi(img, cam, x, y, s, t, **o):
     walk = pose in ('walk', 'run'); spd = 11 if pose == 'run' else 6.5
     ph = t * spd
     bob = (abs(math.sin(ph)) * (18 if pose == 'run' else 8) * s) if walk else 0
-    if pose == 'jump': bob = abs(math.sin(t * 5)) * 90 * s
+    if pose == 'jump' and not FLUID: bob = abs(math.sin(t * 5)) * 90 * s
     if pose == 'dance': bob = abs(math.sin(t * 8)) * 14 * s
     sit = pose == 'sit'
     P = lambda dx, dy: (x + dx * s, y + dy * s)
@@ -59,8 +91,14 @@ def chibi(img, cam, x, y, s, t, **o):
             limb(img, cam, (kx, ky), (fx, fy), pants, 44 * s, ow)
         else:
             fx, fy = hx + math.sin(ang) * legL * s, hy + math.cos(ang) * legL * s
-            limb(img, cam, (hx, hy), (fx, fy), pants, 44 * s, ow)
-            if O['shade']: _hl(img, cam, (hx, hy), (fx, fy), pants, 44 * s)
+            if walk and FLUID:      # passada com joelho: a perna que avança dobra e levanta o pé
+                lift = max(0.0, math.cos(ph) * sx) * (0.34 if pose == 'run' else 0.2) * legL * s
+                fy -= lift
+                kx, ky = (hx + fx) / 2 + lift * 0.55, (hy + fy) / 2 - lift * 0.1
+                limb(img, cam, (hx, hy), (kx, ky), pants, 46 * s, ow); limb(img, cam, (kx, ky), (fx, fy), pants, 44 * s, ow)
+                circle(img, cam, (kx, ky), 19 * s, pants)
+            else: limb(img, cam, (hx, hy), (fx, fy), pants, 44 * s, ow)
+            if O['shade'] and not (walk and FLUID): _hl(img, cam, (hx, hy), (fx, fy), pants, 44 * s)
         poly(img, cam, ellipse_pts(fx + 14 * s, fy + 6 * s, 30 * s, 17 * s), shoes, INK, ow)
         return (fx, fy)
     if walk:
@@ -71,8 +109,10 @@ def chibi(img, cam, x, y, s, t, **o):
     # ---------- torso ----------
     ty0 = (hip_y - 150 * k) * s + y - bob + breathe * 0.3; ty1 = y + hip_y * s - bob + 14 * s
     tx0, tx1 = x - 62 * s, x + 62 * s
+    bar_ = 0.0
+    if FLUID: bar_ = 4 * math.sin(t * 1.9 + O['blink_seed']) + 16 * math.exp(-t * 3.5) * math.sin(t * 12) + (12 * math.sin(ph - 0.8) if walk else 0)   # a barra do vestido chega depois
     if O['dress']:
-        poly(img, cam, [(tx0 + 6 * s, ty0), (tx1 - 6 * s, ty0), (tx1 + 26 * s, ty1 + 40 * s), (tx0 - 26 * s, ty1 + 40 * s)], shirt, INK, ow)
+        poly(img, cam, [(tx0 + 6 * s, ty0), (tx1 - 6 * s, ty0), (tx1 + (26 + bar_) * s, ty1 + 40 * s), (tx0 - (26 - bar_) * s, ty1 + 40 * s)], shirt, INK, ow)
     else:
         rrect(img, cam, tx0, ty0, tx1, ty1, 34 * s, shirt, INK, ow)
     if O['shade'] and not O['dress']:
@@ -124,7 +164,12 @@ def chibi(img, cam, x, y, s, t, **o):
     # ---------- arms ----------
     shL = (x - 56 * s, ty0 + 30 * s); shR = (x + 56 * s, ty0 + 30 * s)
     armL = 120 * k * s
-    headc = (x + O['face'] * 10 * s, ty0 - 92 * s + breathe * 0.2)
+    sway = 0.0
+    if FLUID:       # a cabeça balança devagar, atrasada em relação ao corpo, e acomoda depois do corte
+        sway = O['wobble'] * s * (3.2 * math.sin(t * 1.35 + O['blink_seed']) + 1.6 * math.sin(t * 2.6 + 1.3 * O['blink_seed']))
+        breathe += O['wobble'] * s * 9 * math.exp(-t * 5.5) * math.sin(t * 13) if t > 0 else 0
+        if O['talk']: breathe -= _boca(t) * 9 * s
+    headc = (x + O['face'] * 10 * s + sway, ty0 - 92 * s + breathe * 0.45)
     HR = 92 * s
     def arm(sh, ang, ang2=0.0, sgn=1):
         ex, ey = sh[0] + math.sin(ang) * armL * 0.52 * sgn, sh[1] + math.cos(ang) * armL * 0.52
@@ -136,15 +181,19 @@ def chibi(img, cam, x, y, s, t, **o):
         circle(img, cam, (hx, hy), 19 * s, skin, INK, ow)
         return (hx, hy)
     sw = math.sin(ph) * (1.0 if pose == 'run' else 0.5)
-    A = {'idle': ((0.2, 0.1), (0.2, 0.1)), 'wave': ((0.2, 0.1), (2.6 + 0.35 * math.sin(t * 10), 0.4)), 'point': ((0.2, 0.1), (1.6, 0.0)),
+    TAB = {'idle': ((0.2, 0.1), (0.2, 0.1)), 'wave': ((0.2, 0.1), (2.6 + 0.35 * math.sin(t * 10), 0.4)), 'point': ((0.2, 0.1), (1.6, 0.0)),
          'hands_face': ((2.0, 1.0), (2.0, 1.0)), 'arms_up': ((2.35 + 0.1 * math.sin(t * 8), 0.25), (2.35 + 0.1 * math.sin(t * 8 + 1), 0.25)),
          'cross': ((0.5, -2.2), (0.5, -2.2)), 'hold': ((1.0, 1.0), (1.0, 1.0)), 'sit': ((0.6, 0.6), (0.6, 0.6)),
          'walk': ((sw, 0.3), (-sw, 0.3)), 'run': ((sw * 1.2, 1.2), (-sw * 1.2, 1.2)), 'think': ((0.3, 0.1), (1.4, 2.0)),
          'shrug': ((1.9, -1.2), (1.9, -1.2)), 'hug': ((1.4, 0.6), (1.4, 0.6)), 'facepalm': ((0.2, 0.1), (2.0, 1.9)),
          'cheer': ((2.35 + 0.25 * math.sin(t * 12), 0.25), (2.35 + 0.25 * math.sin(t * 12 + 2), 0.25)),
          'dance': ((1.6 + 0.9 * math.sin(t * 8), 0.6), (1.6 - 0.9 * math.sin(t * 8), 0.6)), 'pray': ((1.2, 1.7), (1.2, 1.7)),
-         'jump': ((2.4, 0.3), (2.4, 0.3)), 'salute': ((0.2, 0.1), (2.3, 2.3)), 'phone': ((0.25, 0.1), (2.1, 2.0))}[pose]
-    if pose in ('arms_up', 'cheer', 'wave'): armL *= 1.45
+         'jump': ((2.4, 0.3), (2.4, 0.3)), 'salute': ((0.2, 0.1), (2.3, 2.3)), 'phone': ((0.25, 0.1), (2.1, 2.0))}; A = TAB[pose]
+    if FLUID and not walk:
+        q = _settle(O.get('pose_t', t)); br = O['wobble'] * 0.045
+        rest = TAB[O.get('pose0', 'idle')]; f1 = br * math.sin(t * 1.9 + O['blink_seed']); f2 = br * math.sin(t * 1.9 + O['blink_seed'] + 0.9)
+        A = tuple((lerp(r[0], a[0], q) + f, lerp(r[1], a[1], clamp(q * 0.9 + 0.1 * clamp(t / 0.6))) + f * 1.4) for r, a, f in zip(rest, A, (f1, f2)))
+    if pose in ('arms_up', 'cheer', 'wave'): armL *= (lerp(1.0, 1.45, clamp(_settle(O.get('pose_t', t)))) if FLUID else 1.45)
     hands_after = pose in ('hands_face', 'facepalm', 'think')
     if not hands_after:
         hl = arm(shL, A[0][0], A[0][1], -1); hr = arm(shR, A[1][0], A[1][1], 1)
@@ -299,7 +348,8 @@ def _face(img, cam, hx, hy, R, t, O, ow, skin):
         O = dict(O); O['expr'] = e
         if extra == 'embarrassed': O['blush'] = O['blush'] + 1.5
         if extra == 'cry_laugh': O['tears'] = 1.0
-    blink = ((t + O['blink_seed'] * 0.71) % 3.3) < 0.12 and e not in ('sleep',)
+    lid = _lid(t, O['blink_seed']) if FLUID else 1.0
+    blink = (lid < 0.22 if FLUID else ((t + O['blink_seed'] * 0.71) % 3.3) < 0.12) and e not in ('sleep',)
     ex = R * 0.36; eyy = hy + R * 0.02
     er = R * (0.27 if O['kid'] else 0.24)
     if e in ('shock', 'scared'): er *= 1.25
@@ -317,9 +367,9 @@ def _face(img, cam, hx, hy, R, t, O, ow, skin):
             line(img, cam, (cx - er, eyy - er * 0.1), (cx + er, eyy - er * 0.1), INK, ow)
             circle(img, cam, (cx + lx * er * 0.4, eyy + er * 0.35), er * 0.42, INK)
         else:
-            poly(img, cam, ellipse_pts(cx, eyy, er, er * 1.15), CREAM, INK, ow)
-            pr = er * (0.38 if e in ('shock', 'scared') else 0.55)
-            px, py = cx + lx * er * 0.4, eyy + ly * er * 0.4
+            poly(img, cam, ellipse_pts(cx, eyy, er, er * 1.15 * lid), CREAM, INK, ow)
+            pr = min(er * 1.0 * lid, er * (0.38 if e in ('shock', 'scared') else 0.55))
+            px, py = cx + lx * er * 0.4 + (er * 0.05 * math.sin(t * 0.9 + O['blink_seed']) if FLUID else 0), eyy + ly * er * 0.4 * lid
             circle(img, cam, (px, py), pr, INK)
             circle(img, cam, (px - pr * 0.35, py - pr * 0.4), pr * 0.35, CREAM)
     if extra == 'dizzy':
@@ -365,7 +415,8 @@ def _face(img, cam, hx, hy, R, t, O, ow, skin):
     circle(img, cam, (hx + fx + R * 0.05, eyy + er * 1.25), R * 0.07, lerpc(skin, INK, 0.25))
     # mouth
     my = hy + R * 0.5; mx = hx + fx
-    talk = O['talk'] and math.sin(t * 22) > -0.1
+    ab = _boca(t)
+    talk = O['talk'] and (ab > 0.12 if FLUID else math.sin(t * 22) > -0.1)
     mw = R * 0.32
     if O['mustache']:
         poly(img, cam, [(mx - mw * 1.3, my - R * 0.08), (mx, my - R * 0.2), (mx + mw * 1.3, my - R * 0.08), (mx + mw * 0.9, my + R * 0.02), (mx, my - R * 0.06), (mx - mw * 0.9, my + R * 0.02)],
@@ -373,7 +424,8 @@ def _face(img, cam, hx, hy, R, t, O, ow, skin):
     if O['beard']:
         poly(img, cam, ellipse_pts(hx, hy + R * 0.55, R * 0.8, R * 0.5, 0, 24, 0, math.pi), _c(HAIRC.get(O['hair_col'], O['hair_col'])), INK, ow)
     if e in ('laugh', 'shock', 'scared') or talk:
-        h_ = R * (0.32 if e == 'laugh' else 0.26 if e == 'shock' else 0.18 if e == 'scared' else 0.16 + 0.06 * math.sin(t * 30))
+        if FLUID and O['talk']: h_ = R * ((0.10 + 0.24 * ab) if e == 'laugh' else (0.05 + 0.20 * ab)); mw *= 1.12 - 0.22 * ab
+        else: h_ = R * (0.32 if e == 'laugh' else 0.26 if e == 'shock' else 0.18 if e == 'scared' else 0.16 + 0.06 * math.sin(t * 30))
         poly(img, cam, ellipse_pts(mx, my, mw * (1.2 if e == 'laugh' else 0.8), h_, 0, 24, 0 if e == 'laugh' else 0, math.pi if e == 'laugh' else 2 * math.pi), hexc('#7a2430'), INK, ow)
         if e == 'laugh': rect(img, cam, mx - mw * 0.9, my, mx + mw * 0.9, my + h_ * 0.25, CREAM)
         if e == 'scared':

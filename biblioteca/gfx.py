@@ -49,6 +49,17 @@ class Cam:
         """parallax layer: f=0 static, 1 full camera"""
         return Cam(1 + (self.z - 1) * f, self.ox * f, self.oy * f, self.cx, self.cy)
 
+class CamF(Cam):
+    """câmera de corpo: amassa/estica (volume constante), inclina e tira do chão em volta do pé (fx, fy)."""
+    def __init__(self, base, fx, fy, squash=0.0, lean=0.0, up=0.0):
+        self.b, self.fx, self.fy, self.lean, self.up = base, fx, fy, lean, up
+        self.ay = max(0.5, 1 - squash); self.ax = 1 / math.sqrt(self.ay)
+        self.z, self.ox, self.oy, self.cx, self.cy = base.z, base.ox, base.oy, base.cx, base.cy
+    def loc(self, x, y):
+        dx, dy = x - self.fx, y - self.fy
+        return self.fx + dx * self.ax - self.lean * dy * self.ay, self.fy + dy * self.ay - self.up
+    def p(self, x, y): return self.b.p(*self.loc(x, y))
+
 ID = Cam()
 
 def _pts(cam, pts):
@@ -77,6 +88,9 @@ def limb(img, cam, a, b, col, w, ow=7):
 def circle(img, cam, c, r, col, outline=None, ow=0):
     pc = cam.p(*c); rr = cam.s(r)
     if rr <= 0.3: return
+    if hasattr(cam, 'ay'):      # câmera de corpo (amassa/estica/inclina): o círculo deforma junto
+        pts = [(c[0] + math.cos(i * math.pi / 24) * r, c[1] + math.sin(i * math.pi / 24) * r) for i in range(48)]
+        poly(img, cam, pts, col, outline, ow); return
     C = (int(pc[0] * SC), int(pc[1] * SC))
     if outline is not None and ow > 0:
         cv2.circle(img, C, int((rr + cam.s(ow) / 2) * SC), outline, -1, cv2.LINE_AA, SH)
@@ -122,7 +136,7 @@ def alpha_draw(img, fn, alpha, bbox=None):
         if x1 <= x0 or y1 <= y0: return
     roi = img[y0:y1, x0:x1]
     lay = roi.copy()
-    fn(lay, lambda c: Cam(c.z, c.ox - x0, c.oy - y0, c.cx, c.cy))
+    fn(lay, lambda c: c if not (x0 or y0) else Cam(c.z, c.ox - x0, c.oy - y0, c.cx, c.cy))
     cv2.addWeighted(lay, alpha, roi, 1 - alpha, 0, dst=roi)
 
 # ---------------- backgrounds ----------------

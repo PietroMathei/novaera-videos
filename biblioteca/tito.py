@@ -24,6 +24,8 @@ def tito(img, cam, x, y, s, t, expr='happy', pose='idle', look=(0.0, 0.0), talk=
     elif move == 'choque': pose = 'hands_face'; expr = 'shock'
     elif move == 'anota': pose = 'hold'; expr = 'determined'
     a = chibi(img, cam, x, y, s, t, expr=expr, pose=pose, look=look, talk=talk, **o)
+    ret = a
+    if 'raw' in a: cam = a['cam']; a = a['raw']       # desenha topete e estrela no corpo deformado
     hx, hy = a['head']; R = a['r']; cx, cy = a['chest']
     # star patch
     emo_star(img, cam, cx - 18 * s, cy + 6 * s, 22 * s)
@@ -49,7 +51,7 @@ def tito(img, cam, x, y, s, t, expr='happy', pose='idle', look=(0.0, 0.0), talk=
     from chibi import HAIRC
     hc = hexc(HAIRC['castanho'])
     excl = kw.get('excl', expr in ('shock', 'starstruck', 'scared'))
-    wob = math.sin(t * 6) * 0.08 + 0.12 * math.sin(t * 22) * math.exp(-((t % 2.5) * 3))
+    wob = math.sin(t * 3.1) * 0.09 + 0.45 * math.sin(t * 13) * math.exp(-t * 3.2) + 0.06 * math.sin(t * 22) * math.exp(-((t % 2.5) * 3))
     bx, by = hx + R * 0.05, hy - R * 1.02
     if not excl:
         pts = [(bx, by)]
@@ -72,7 +74,7 @@ def tito(img, cam, x, y, s, t, expr='happy', pose='idle', look=(0.0, 0.0), talk=
         for k in range(3):
             a_ = -math.pi / 2 + (k - 1) * 0.6
             line(img, cam, (top[0] + math.cos(a_) * R * 0.25, top[1] + math.sin(a_) * R * 0.25), (top[0] + math.cos(a_) * R * 0.45, top[1] + math.sin(a_) * R * 0.45), STAR, 6 * s)
-    return a
+    return ret
 
 # ---------------- the hook template ----------------
 def hook(img, t, D, rule_draw, title='NESTA CIDADE', bg=None, flip=1.2):

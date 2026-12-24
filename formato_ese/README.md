@@ -47,3 +47,24 @@ Ideias prontas: `IDEIAS.md` (39 perguntas com os 5 dias, a virada e a palavra). 
 - Ritmo por fala na voz grátis: 4º campo opcional em LINES, `"lento"` (emoção, revelação, lição) ou `"rapido"` (correria, piada, susto).
 - O render.py daqui serve para os dois formatos (no Nesta Cidade, copie-o para o episódio). Ele faz reenquadramento duplo em planos acima de 1,9 s e só esconde a legenda da última fala quando há WORD (o CTA do "E se").
 - Etiquetas (`label_pop`) sempre inteiras dentro da tela: centro entre x = 300 e 780 para textos longos. No s_open, a etiqueta da regra fica acima de y = 1150, porque a caixa do gancho ocupa y ≈ 1200–1390.
+
+## Animação fluida (24/12/2026, pedido do Pietro) — vale para todo vídeo novo
+Já vem pronta em `biblioteca/chibi.py` e `formato_ese/render.py`; é só copiar o render.py para o episódio.
+- **Câmera contínua:** sem reenquadramento em degrau nem zoom-soco. Cada plano assenta no corte (0,45 s) e aproxima ou afasta devagar.
+- **Fusão de 0,2 s** na troca de fala; dentro da mesma fala o corte é seco.
+- **Boca pela voz:** `talk=True` abre a boca conforme o volume real do áudio da fala (vale para CapCut e voz grátis). Use `talk=True` só em quem está falando.
+- **Pose com chegada:** os braços saem do repouso e chegam na pose em ~0,4 s, com leve passada do ponto. Passe sempre o tempo do plano (`tl`) para o personagem.
+- **Corpo vivo:** respiração, cabeça balançando, piscada com pálpebra, joelho dobrando em `walk` e `run`.
+- No ep.py: todo movimento usa `ease_out`, `ease_io` ou `back_out` (nunca linear nem de um quadro para o outro); objeto entra em 0,3 a 0,6 s; e prefira personagens grandes (s de 1,3 a 1,7) nos planos médios.
+
+## Motion com física (24/12/2026, pedido do Pietro: "extremamente fluida, com gravidade normal, quique") — `mov` = biblioteca/lib_motion.py
+Exemplo pronto, copie dele: `episodios/2026-12-25-12h-luz-da-varanda/ep.py` (5 primeiras falas).
+- **Abertura fixa:** `mov.abertura(img, tl, fundo, regra, fala=<fim da palavra "cidade" em s>)`. Close no rosto do Pipo dizendo "Nesta cidade", a câmera se afasta e mostra a regra. Fundo e bonecos andam em velocidades diferentes (parallax).
+- **Fecho do loop:** na última fala, `mov.abertura(..., inverso=True, D=D)` leva a câmera de volta ao rosto do Pipo; `loop_end` redesenha o 1º quadro.
+- **Cair e quicar:** `mov.queda(t, h)`; **pular:** `mov.salto(t, h)`; **jogar:** `mov.arremesso`; **pendurado:** `mov.pendulo`; **papel/folha:** `mov.folha`. queda e salto devolvem (altura, squash).
+- **No boneco:** `chibi(..., up=altura, squash=sq, lean=inclinação)` (o Pipo aceita igual). Sombra no chão, agachada e amassado saem sozinhos.
+- **No objeto:** desenhe com `mov.corpo(cam, x, y_do_chão, up, sq, lean)`.
+- **Andar até um ponto:** `mov.anda(t, x0, x1, T)`; **inércia** (cabelo, mochila, alça): `mov.atras`; **mola:** `mov.mola`; **chegada no chão:** `mov.poeira` e `mov.impacto`.
+- **Trocar de pose no meio do plano:** passe `pose0` (a anterior) e `pose_t` (segundos desde a troca).
+- **Cenário vivo:** todo cenário tem pelo menos 2 coisas se mexendo (cortina, lâmpada, chuva, folhas, estrelas), e o fundo usa `cam.layer(0.4)`.
+- O texto-gancho agora fica em cima (y = 300), pra não tapar a boca. No `--nesta`, o ritmo mínimo do medir.py caiu de 13 para 8 mudanças a cada 10 s, porque os pulos de câmera saíram.

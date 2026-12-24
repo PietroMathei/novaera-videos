@@ -8,6 +8,7 @@ from lib_sets4 import SETS4
 import lib_fx3 as fx3
 from lib_look import finish, push_in, drift, STYLES
 import lib_fx as fx, lib_fx2 as fx2, lib_fx4 as fx4
+import lib_motion as mov
 import lib_close as close_, lib_game as game
 from lib_close import close, eyes_only, two_shot, PRESETS as CLOSE_PRESETS
 SETS = dict(SETS1); SETS.update(SETS2); SETS.update(SETS3); SETS.update(SETS4); SETS.update(game.GSETS)

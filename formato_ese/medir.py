@@ -60,7 +60,7 @@ if __name__ == '__main__':
              rosto_grande_pct=round(rosto * 100, 1), primeiro_quadro_rosto='42% da altura',
              queda_som_max_db=round(qmax, 1), queda_som_media_db=round(qmed, 1), loop_diferenca=round(loop, 2))
     nesta = '--nesta' in sys.argv
-    alvo = dict(mudancas_por_10s=por10 >= 13, rosto_grande_pct=(20 if nesta else 25) <= rosto * 100 <= 50, queda_som_max_db=qmax < 15,
+    alvo = dict(mudancas_por_10s=por10 >= (8 if nesta else 13), rosto_grande_pct=(20 if nesta else 25) <= rosto * 100 <= 50, queda_som_max_db=qmax < 15,
                 loop_diferenca=loop < 6, duracao_s=(65 <= dur <= 185) if nesta else (44 <= dur <= 62))
     print(json.dumps(R, ensure_ascii=False, indent=1))
     print('OK' if all(alvo.values()) else 'FALHOU: ' + ', '.join(k for k, v in alvo.items() if not v))
