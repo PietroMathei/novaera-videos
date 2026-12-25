@@ -34,7 +34,7 @@ Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia');
 - Luz conta a história: noite sempre com uma luz quente perto do rosto; nada de rosto escuro.
 - Rosto acima da legenda (y 1440). Confira nas fotos: rosto cortado, objeto na frente do rosto, placa cortada.
 - Personagens e lugares NOSSOS: nunca copiar boneco, roupa, logo ou nome de jogo, anime, marca ou pessoa real. O Pipo tem topete em "?", moletom laranja com estrela e tênis amarelo.
-- **Desde 26/12 (pedido do Pietro):** só a história. Sem pedir nada, sem cartões de escolha, sem texto ou efeito que a cena não peça. Um narrador só. 12h = história em 2 partes (uma por dia), 18h = história fantasiosa única, 2 a 3 min cada. Modelos: roteiros/2612-12, 2712-12 e 2612-18.
+- **Desde 26/12 (pedido do Pietro):** só a história. Sem pedir nada, sem cartões de escolha, sem texto ou efeito que a cena não peça. Um narrador só. 12h = história em 2 partes (uma por dia), 18h = história fantasiosa única, 2min a 2min50 cada, NUNCA 3 min ou mais. Modelos: roteiros/2612-12, 2712-12 e 2612-18.
 - **Fundo é parte da história.** `lugares.js` tem praça antiga, prefeitura, poço, estação, cofre, parede de fechaduras, padaria, ladeira, ponte, morro do sol, vila, serra. Todo plano tem 3 camadas (perto, meio, longe) e algo se mexendo. Céu vazio não passa: use `serra`, prédios, montanhas ou nuvens.
 - **Peça especial:** todo vídeo ganha criatura, item e lugar feitos só para ele.
 - **Abraço:** sempre `abracados(t,alto,baixo,{x,z})` (bonecos.js). Pose 'abraco' com os dois de frente parece beijo.

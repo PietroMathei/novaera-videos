@@ -5,7 +5,7 @@ sp.run(['ffmpeg','-y','-v','error','-i',cru,'-i',P+'/mix.wav','-map','0:v','-map
 x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',S,'-vf','scale=108:192,format=gray','-f','rawvideo','-']),np.uint8).reshape(-1,192,108).astype(float); d=np.abs(np.diff(x,axis=0)).mean((1,2)); dur=len(x)/30; mb=os.path.getsize(S)/1e6
 a=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',S,'-ac','1','-ar','16000','-f','s16le','-']),np.int16)/32768.; e=np.sqrt((a[:len(a)//160*160].reshape(-1,160)**2).mean(1))
 ds=[]
-for l in T['L'][1:]:
+for l in [x for x in T['L'][1:] if x['w']]:
     k=int(l['w'][0][1]*100); th=.4*np.percentile(e[k:k+70],85); ds.append((max(0,k-12)+int(np.argmax(e[max(0,k-12):k+70]>th))-k)/100)
 par=int(sum(d<.05)); R=dict(duracao=round(dur,1),mb=round(mb,1),cortes=int((d>22).sum()),movimento_medio=round(float(d.mean()),2),quadros_parados=par,preto=int((x.mean((1,2))<4).sum()),laco=round(float(np.abs(x[0]-x[-1]).mean()),2),legenda_desvio=round(float(np.median(np.abs(ds))),3))
-print(json.dumps(R,ensure_ascii=False)); ok=mb<95 and (R['laco']<6 or 'LACO=1' not in open(P+'/ep.js').read()) and par<12 and R['preto']<8 and R['legenda_desvio']<.09 and abs(dur-T['total'])<.3; print('OK' if ok else 'FALHOU')
+print(json.dumps(R,ensure_ascii=False)); ok=mb<95 and dur<179 and (R['laco']<6 or 'LACO=1' not in open(P+'/ep.js').read()) and par<12 and R['preto']<8 and R['legenda_desvio']<.09 and abs(dur-T['total'])<.3; print('OK' if ok else 'FALHOU')
