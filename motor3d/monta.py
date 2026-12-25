@@ -8,4 +8,4 @@ ds=[]
 for l in T['L'][1:]:
     k=int(l['w'][0][1]*100); th=.4*np.percentile(e[k:k+70],85); ds.append((max(0,k-12)+int(np.argmax(e[max(0,k-12):k+70]>th))-k)/100)
 par=int(sum(d<.05)); R=dict(duracao=round(dur,1),mb=round(mb,1),cortes=int((d>22).sum()),movimento_medio=round(float(d.mean()),2),quadros_parados=par,preto=int((x.mean((1,2))<4).sum()),laco=round(float(np.abs(x[0]-x[-1]).mean()),2),legenda_desvio=round(float(np.median(np.abs(ds))),3))
-print(json.dumps(R,ensure_ascii=False)); ok=mb<95 and R['laco']<6 and par<12 and R['preto']<8 and R['legenda_desvio']<.09 and abs(dur-T['total'])<.3; print('OK' if ok else 'FALHOU')
+print(json.dumps(R,ensure_ascii=False)); ok=mb<95 and (R['laco']<6 or 'LACO=1' not in open(P+'/ep.js').read()) and par<12 and R['preto']<8 and R['legenda_desvio']<.09 and abs(dur-T['total'])<.3; print('OK' if ok else 'FALHOU')

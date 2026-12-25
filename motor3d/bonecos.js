@@ -138,3 +138,9 @@ export function figurante(s){const r=sorteio(s+17),c=r()<.3,v=!c&&r()<.18,mul=r(
  const cores=['#e0483e','#f39a2d','#f3c93a','#4fae5a','#2f9f95','#3f8fe0','#5a63d8','#9a5fd6','#ef7fb0','#e9e3d6','#3a3f58','#8a5a3a'],a=r.de(cores);let b=r.de(cores);const est=r()<.45?r.de(['listra','listrah','xadrez','bolinha','flor'])+`|${a}|${b}`:null;
  return{pele:r.de(Object.keys(PELES)),cabelo:r.de(hs),cor:v?r.de(['grisalho','branco']):r.de(['preto','preto','castanho','castanho','claro','loiro','ruivo','azul','rosa']),olho:r.de(['#5a3a22','#3a6a8a','#4a7a3a','#7a4a22','#3a3a3a']),roupa:mul&&r()<.45?'vestido':r.de(ROUPAS.filter(x=>x!='vestido')),estampa:est,camisa:a,camisa2:b,calca:r.de(['#3b4a72','#5a4636','#2e3340','#7a6a4a','#4a6a5a','#8a3a4a']),sapato:r.de(['#f4f1ea','#2b2530','#c8323a','#6b4028','#ffd23a']),crianca:c,idade:v?1:0,oculos:r()<.22,barba:!mul&&!c&&r()<.3,bigode:!mul&&!c&&r()<.15,cilios:mul,chapeu:r()<.22?r.de(CHAPEUS):null,corChapeu:r()<.5?r.de(cores):undefined,altura:r.entre(.9,1.1),semente:s%50}}
 export const combinacoes=()=>Object.keys(PELES).length*TIPOS.length*Object.keys(CABELOS).length*ROUPAS.length*CHAPEUS.length*12*6*2*2;
+
+// ABRAÇO SEM CARA DE BEIJO: os dois de lado um pro outro, corpos desencontrados, cada rosto passa por cima do ombro do outro e olha pra FORA.
+// abracados(t,a,b,{x,y,z,cara}) -> a fica à esquerda, b à direita. a = o mais alto, de preferência.
+export function abracados(t,a,b,{x=0,y=0,z=0,ca='sorriso',cb='alivio',k=1}={}){const kid=b.o.crianca,d=lerp(2.4,kid?.95:.86,k),dz=lerp(0,.52,k),r=.05*S(t*1.7);
+ a.poe(t,{x:x-d,y,z:z-dz,ry:PI/2-.22*k,pose:k<.5?'estica':'abraco',cara:ca,olha:[0,.1],incl:kid?.32*k:0,lado:r});a.cabeca.rotation.y=.62*k;a.cabeca.rotation.z=.20*k;
+ b.poe(t,{x:x+d*.92,y,z:z+dz,ry:-PI/2-.22*k,pose:k<.5?'cima':'abraco',cara:cb,olha:[0,.1],lado:-r});b.cabeca.rotation.y=.95*k;b.cabeca.rotation.z=-.16*k}
