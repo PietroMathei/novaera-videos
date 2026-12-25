@@ -16,7 +16,7 @@ python3 som.py ../episodios/3d-CODIGO emocao|aventura ; python3 monta.py ../epis
 Se o render cair, refaça só o trecho: `node render.cjs EP parte.mp4 T0 T1` e junte com concat.
 
 ## ep.js
-Exporta `GANCHO` (caixa amarela, 2,6 s), `CHAVES` (palavras amarelas da legenda), `LACO=1` (fecha o loop), `planos()` e `SONS` ([linha,'palavra',atraso,'efeito',volume], uma lista só, terminando em `]];`).
+Exporta `GANCHO` (caixa amarela; desde 26/12 deixe `''`, o Pietro não quer texto na tela além da legenda), `CHAVES` (palavras amarelas da legenda), `LACO=1` (fecha o loop), `planos()` e `SONS` ([linha,'palavra',atraso,'efeito',volume], uma lista só, terminando em `]];`).
 Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia'); ...; return{s,f:(t,c,fala)=>{ ... }} }, {varre:1})`. `t` = segundos do plano, `D` = duração, `em(linha,'palavra')` = quando ela é dita, `c.faz(t,k,A,B,{abre,foco})` = câmera de A para B (p posição, a alvo, f lente, r giro), `c.bate(t)` = tremor, `varre` = borrão rápido no corte.
 - `nucleo.js`: física (`mola, queda, salto, joga, treme`), materiais (`mat('#fff',{t:'tijolo|cor|cor'})`), climas (`dia manha tarde noite breu chuva sepia dentro dentronoite`), câmera, acabamento.
 - `bonecos.js`: `boneco(s, ELENCO.pipo)`, `figurante(semente)` (cada número é uma pessoa diferente), `poe(t,{x,y,z,ry,pose:[[0,'andar'],[1,'susto']],cara:[[0,'feliz']],olha,fala,up,sq})`. Adulto tem ~4,8 de altura; Pipo ~4. Olhe `POSES` e `EXPR`.
@@ -30,3 +30,4 @@ Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia');
 - Luz conta a história: noite sempre com uma luz quente perto do rosto; nada de rosto escuro.
 - Rosto acima da legenda (y 1440). Confira nas fotos: rosto cortado, objeto na frente do rosto, placa cortada.
 - Personagens e lugares NOSSOS: nunca copiar boneco, roupa, logo ou nome de jogo, anime, marca ou pessoa real. O Pipo tem topete em "?", moletom laranja com estrela e tênis amarelo.
+- **Desde 26/12 (pedido do Pietro):** só a história. Sem pedir nada, sem cartões de escolha, sem texto ou efeito que a cena não peça. Um narrador só. 12h = história em 2 partes (uma por dia), 18h = história fantasiosa única, 2 a 3 min cada. Modelos: roteiros/2612-12, 2712-12 e 2612-18.
