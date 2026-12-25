@@ -1,7 +1,7 @@
 """Junta imagem + som, comprime e confere. Uso: python3 monta.py PASTA cru.mp4 [saida=PASTA/final.mp4]"""
 import sys,subprocess as sp,json,os,numpy as np
 P,cru=sys.argv[1:3]; S=sys.argv[3] if len(sys.argv)>3 else P+'/final.mp4'; T=json.load(open(P+'/tempo.json'))
-sp.run(['ffmpeg','-y','-v','error','-i',cru,'-i',P+'/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','slow','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',S],check=True)
+sp.run(['ffmpeg','-y','-v','error','-i',cru,'-i',P+'/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-b:v',f'{min(9.0,80*8/T["total"]):.1f}M','-maxrate','14M','-bufsize','20M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',S],check=True)
 x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',S,'-vf','scale=108:192,format=gray','-f','rawvideo','-']),np.uint8).reshape(-1,192,108).astype(float); d=np.abs(np.diff(x,axis=0)).mean((1,2)); dur=len(x)/30; mb=os.path.getsize(S)/1e6
 a=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',S,'-ac','1','-ar','16000','-f','s16le','-']),np.int16)/32768.; e=np.sqrt((a[:len(a)//160*160].reshape(-1,160)**2).mean(1))
 ds=[]

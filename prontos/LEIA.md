@@ -5,6 +5,7 @@ registra no historico.md e agenda esse no Buffer.
 
 | arquivo | título | formato | palavra do comentário | texto do post |
 | --- | --- | --- | --- | --- |
+| 2026-12-25-12h-a-luz-da-varanda.mp4 | A luz da varanda | Nesta Cidade | LIGO ou RESPEITO | ver "2512-12" abaixo |
 
 ## Textos dos vídeos de 25/12 (os arquivos 3D entram aqui quando o render terminar)
 Se o arquivo .mp4 do horário não estiver nesta pasta, NÃO use nada em 2D: os episódios 3D já estão escritos em episodios/3d-2512-12 e episodios/3d-2512-18; é só renderizar (motor3d/README.md) e postar.
