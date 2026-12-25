@@ -22,6 +22,7 @@ Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia');
 - `bonecos.js`: `boneco(s, ELENCO.pipo)`, `figurante(semente)` (cada número é uma pessoa diferente), `poe(t,{x,y,z,ry,pose:[[0,'andar'],[1,'susto']],cara:[[0,'feliz']],olha,fala,up,sq})`. Adulto tem ~4,8 de altura; Pipo ~4. Olhe `POSES` e `EXPR`.
 - `cenarios.js`: rua, parque, quarto, cozinha, mercado, escola, cidade, móveis, carro, objetos, efeitos (folhas, chuva, neve, confete, poeira, coracoes, faiscas, vapor).
 - `mundos.js`: castelo, arena, floresta (mágica), masmorra, praia, nevada, espaço, sala de aula, golem, dragão, espada, baú, portal, `placar` (número na cabeça), `barraVida`, `placaGigante`, `multidao`.
+- `criaturas.js`: solVivo, luaViva, chapeu, caneca, felino (pedra, leoa, filhote), chave, portaGigante, gruta, morroSol, olho.
 - `catalogo.js`: fotos de tudo. **A cada episódio, some à biblioteca pelo menos 1 cenário e 2 objetos ou criaturas novos** e registre aqui.
 
 ## Qualidade (o que o Pietro cobra)
