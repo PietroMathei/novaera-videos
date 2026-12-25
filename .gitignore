@@ -18,3 +18,6 @@ episodios/*/final.mp4
 episodios/*/parts.txt
 episodios/*/folha*.jpg
 episodios/*/q*.jpg
+motor3d/node_modules/
+episodios/*/voz.wav
+episodios/*/*.mp4

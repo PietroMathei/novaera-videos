@@ -1,0 +1,32 @@
+# motor3d — Nesta Cidade em 3D de bloquinhos (desde 25/12/2026)
+Substitui o desenho 2D (`biblioteca/`, `formato_ese/`), que o Pietro reprovou. **Todo vídeo novo usa este motor.** Exemplos completos: `episodios/3d-2512-12/ep.js` e `episodios/3d-2512-18/ep.js`.
+
+## Passo a passo
+```
+cd motor3d && npm i && pip install --break-system-packages edge-tts scipy
+# 1. roteiro em roteiros/CODIGO.md (formato dos que já existem) e pasta episodios/3d-CODIGO/ com pausas.json (segundos depois da fala; padrão .16)
+# 2. VOZ do Pietro (um áudio por personagem): python3 ../formato_ese/separa_vozes.py CODIGO PIPO=a.mp3 PAI=b.mp3 ; python3 prepara.py CODIGO ../episodios/3d-CODIGO 1.15
+#    sem voz dele: python3 voz_gratis.py CODIGO ; python3 prepara.py CODIGO ../episodios/3d-CODIGO 1.0
+# 3. escreva episodios/3d-CODIGO/ep.js
+W3=420 LARG=215 COL=9 node render.cjs --fotos 3d-CODIGO planos /tmp/f.jpg      # 1 foto por plano: OLHE e corrija até ficar bom
+W3=420 COL=8 node render.cjs --fotos 3d-CODIGO 1.0,1.1,1.2,1.3 /tmp/s.jpg      # quadros seguidos: confira o movimento
+nohup node render.cjs 3d-CODIGO /tmp/cru.mp4 > /tmp/r.log 2>&1 &               # ~1,6 s por quadro: 90 s de vídeo = ~75 min
+python3 som.py ../episodios/3d-CODIGO emocao|aventura ; python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
+```
+Se o render cair, refaça só o trecho: `node render.cjs EP parte.mp4 T0 T1` e junte com concat.
+
+## ep.js
+Exporta `GANCHO` (caixa amarela, 2,6 s), `CHAVES` (palavras amarelas da legenda), `LACO=1` (fecha o loop), `planos()` e `SONS` ([linha,'palavra',atraso,'efeito',volume], uma lista só, terminando em `]];`).
+Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia'); ...; return{s,f:(t,c,fala)=>{ ... }} }, {varre:1})`. `t` = segundos do plano, `D` = duração, `em(linha,'palavra')` = quando ela é dita, `c.faz(t,k,A,B,{abre,foco})` = câmera de A para B (p posição, a alvo, f lente, r giro), `c.bate(t)` = tremor, `varre` = borrão rápido no corte.
+- `nucleo.js`: física (`mola, queda, salto, joga, treme`), materiais (`mat('#fff',{t:'tijolo|cor|cor'})`), climas (`dia manha tarde noite breu chuva sepia dentro dentronoite`), câmera, acabamento.
+- `bonecos.js`: `boneco(s, ELENCO.pipo)`, `figurante(semente)` (cada número é uma pessoa diferente), `poe(t,{x,y,z,ry,pose:[[0,'andar'],[1,'susto']],cara:[[0,'feliz']],olha,fala,up,sq})`. Adulto tem ~4,8 de altura; Pipo ~4. Olhe `POSES` e `EXPR`.
+- `cenarios.js`: rua, parque, quarto, cozinha, mercado, escola, cidade, móveis, carro, objetos, efeitos (folhas, chuva, neve, confete, poeira, coracoes, faiscas, vapor).
+- `mundos.js`: castelo, arena, floresta (mágica), masmorra, praia, nevada, espaço, sala de aula, golem, dragão, espada, baú, portal, `placar` (número na cabeça), `barraVida`, `placaGigante`, `multidao`.
+- `catalogo.js`: fotos de tudo. **A cada episódio, some à biblioteca pelo menos 1 cenário e 2 objetos ou criaturas novos** e registre aqui.
+
+## Qualidade (o que o Pietro cobra)
+- Tudo se mexe com peso: chega com `mola`, cai com `queda`, pula com `salto`; ninguém nasce parado na pose. Câmera sempre andando (dolly, giro, por baixo, por cima), com foco no personagem e fundo desfocado.
+- Plano de 0,8 a 3 s. Cada fala vira uma AÇÃO vista, não um boneco falando. Closes em no máximo 1/3.
+- Luz conta a história: noite sempre com uma luz quente perto do rosto; nada de rosto escuro.
+- Rosto acima da legenda (y 1440). Confira nas fotos: rosto cortado, objeto na frente do rosto, placa cortada.
+- Personagens e lugares NOSSOS: nunca copiar boneco, roupa, logo ou nome de jogo, anime, marca ou pessoa real. O Pipo tem topete em "?", moletom laranja com estrela e tênis amarelo.
