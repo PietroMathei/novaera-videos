@@ -19,6 +19,7 @@ def silabas(w):
     return max(1, len(re.findall(r'[aeiouáéíóúâêôãõàü]+', w)))
 
 out = []
+TJ = os.path.join(SRC, 'tempos.json'); TEMPOS = json.load(open(TJ)) if os.path.exists(TJ) else {}   # do separa_vozes.py
 for i, (path, L) in enumerate(zip(files, R.LINES)):
     spk, txt, gap = L[:3]
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'])
@@ -37,6 +38,8 @@ for i, (path, L) in enumerate(zip(files, R.LINES)):
     for w, p in zip(words, pesos):
         d = fala * p / tot
         ws.append([w.strip('.,?!:'), t0, t0 + d * 0.9]); t0 += d
+    k = re.findall(r'(\d+)\.\w+$', path)[0]
+    if k in TEMPOS and len(TEMPOS[k]) == len(words): ws = [[w, max(0.0, s - a / SR), max(0.02, e - a / SR)] for w, s, e in TEMPOS[k]]
     out.append(dict(i=i, spk=spk, text=txt, gap=gap, words=ws, dur=dur, speech_end=dur))
 json.dump(out, open(os.path.join(VO, 'words.json'), 'w'), ensure_ascii=False, indent=0)
 print('vozes externas ok:', len(out), 'falas,', round(sum(o['dur'] + o['gap'] for o in out), 1), 's')

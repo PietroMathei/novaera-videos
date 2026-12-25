@@ -79,19 +79,18 @@ def music():
     return out + pad
 
 for i, ln in enumerate(LINES):
-    add(voice, load(os.path.join(HERE, 'vo', f'{i:02d}.wav')), ln['start'] - 0.065)  # Edge TTS: a palavra soa ~65 ms depois do offset
+    add(voice, load(os.path.join(HERE, 'vo', f'{i:02d}.wav')), ln['start'] - (0.065 if os.path.exists(os.path.join(HERE, 'vo', '00.mp3')) else 0))  # Edge TTS: a palavra soa ~65 ms depois do offset
 
 name = lambda s: getattr(s['fn'], '__qualname__', getattr(s['fn'], '__name__', ''))
 for k, s in enumerate(SHOTS):
     n = name(s); a = s['a']
     if k > 0 and n != 'loop_end' and s['line'] != SHOTS[k - 1]['line']: add(sfx, whoosh(0.22, 0.14), a - 0.08)  # só na troca de fala
     if n == 's_open': add(sfx, pop(), 0.0, 0.8); add(sfx, plim(), 0.05, 0.6)
-    if n in ('s_rua', 's_atras', 's_vira', 's_vira2'): add(sfx, whoosh(0.35, 0.25), a + 0.3)
-    if n == 's_escolha': add(sfx, pop(), a + 0.05, 0.5)
-    if n in ('s_aniv', 's_praia', 's_natal_f', 's_mao_cel'): add(sfx, click(), a + 0.05, 0.6)
-    if n == 's_clique': add(sfx, click(), a + 0.05, 0.8); add(sfx, plim(), a + 0.2, 0.6)
-    if n in ('s_cor', 's_primeira'): add(sfx, plim(), a + 0.2, 0.5)
-    if n == 's_cocegas': add(sfx, pop(), a + 0.5, 0.5)
+    if n in ('s_prato', 's_desligou', 's_sentou', 's_abraco', 's_desce', 's_tropeca', 's_ergue'): add(sfx, thud(0.45), a + {'s_prato': .33, 's_desligou': .54, 's_abraco': .9}.get(n, .5))
+    if n == 's_oito': [add(sfx, pop(), a + .9 + q * .13, 0.45) for q in range(8)]
+    if n == 's_escolha': add(sfx, pop(), a + 0.6, 0.6); add(sfx, pop(), a + 0.75, 0.6)
+    if n in ('s_menos', 's_nasce', 's_um'): add(sfx, plim(), a + 0.2, 0.6)
+    if n in ('s_msg', 's_papel'): add(sfx, pop(), a + 0.2, 0.5)
 
 # todo respiro entre falas ganha um efeito (como nos vídeos de milhões: 'sempre tem música, efeito, alguma coisa')
 for i in range(len(LINES) - 1):
