@@ -26,7 +26,7 @@ Você usava logo a última vez ou guardava? Escreve USO ou GUARDO 👇
 Manda pra quem já te carregou no colo.
 #nestacidade #historias #animacao #familia #pai
 
-## Textos de 26 e 27/12 (modelo novo: só a história, sem pedir nada no vídeo)
+## Textos de 26 e 27/12 (modelo novo: só a história, sem pedir nada no vídeo) JÁ AGENDADOS NO BUFFER em 25/12: não agende de novo.
 ### 2612-12 (12h: só TikTok e Instagram) — A chave que não abria nada, parte 1 — voz do Pietro (um narrador, velocidade original)
 Título TikTok: Nesta cidade, cai uma chave do céu quando você faz dez anos (parte 1)
 Texto do post:
