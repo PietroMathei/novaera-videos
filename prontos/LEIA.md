@@ -27,3 +27,25 @@ Nesta cidade, todo pai tem um número no braço: quantas vezes ainda vai carrega
 Você usava logo a última vez ou guardava? Escreve USO ou GUARDO 👇
 Manda pra quem já te carregou no colo.
 #nestacidade #historias #animacao #familia #pai
+
+## Textos de 26 e 27/12 (modelo novo: só a história, sem pedir nada no vídeo)
+### 2612-12 (12h: só TikTok e Instagram) — A chave que não abria nada, parte 1 — voz do Pietro (um narrador, velocidade original)
+Título TikTok: Nesta cidade, cai uma chave do céu quando você faz dez anos (parte 1)
+Texto do post:
+Nesta cidade, quando você faz dez anos, cai uma chave do céu. E a do Pipo não abria nada… porque ela não era de abrir. 🗝️
+Parte 1. A parte 2 sai amanhã, ao meio-dia.
+#nestacidade #historias #animacao #misterio #terror
+
+### 2612-18 (18h: TikTok, Instagram e YouTube) — O empurrador do sol — voz do Pietro
+Título TikTok: Nesta cidade, o sol não nasce sozinho
+Título YouTube: Nesta cidade, o sol não nasce sozinho. Alguém tem que empurrar #shorts
+Texto do post:
+Nesta cidade, o sol não nasce sozinho: alguém tem que empurrar. E escolheram justo o mais fraco da cidade. ☀️
+#nestacidade #historias #animacao #fantasia #sol
+
+### 2712-12 (12h: só TikTok e Instagram) — A chave que não abria nada, parte 2 (final) — voz do Pietro
+Título TikTok: Nesta cidade, a minha chave tranca o monstro (parte 2, final)
+Texto do post:
+Nesta cidade, a chave do Pipo tranca o monstro que mora embaixo da cidade. Só que o pai dele tá do lado de dentro. 🗝️
+Parte 2, final.
+#nestacidade #historias #animacao #misterio #terror

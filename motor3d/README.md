@@ -7,11 +7,14 @@ cd motor3d && npm i && pip install --break-system-packages edge-tts scipy
 # 1. roteiro em roteiros/CODIGO.md (formato dos que já existem) e pasta episodios/3d-CODIGO/ com pausas.json (segundos depois da fala; padrão .16)
 # 2. VOZ do Pietro (um áudio por personagem): python3 ../formato_ese/separa_vozes.py CODIGO PIPO=a.mp3 PAI=b.mp3 ; python3 prepara.py CODIGO ../episodios/3d-CODIGO 1.15
 #    sem voz dele: python3 voz_gratis.py CODIGO ; python3 prepara.py CODIGO ../episodios/3d-CODIGO 1.0
+# 2b. PADRÃO desde 26/12, voz de UM narrador (um áudio só): python3 prepara_natural.py CODIGO ../episodios/3d-CODIGO ../vozes/CODIGO/narracao.mp3
+#     mantém velocidade e pausas (acelerar e cortar pausa deixou a voz robótica). pausas.json só SOMA silêncio nos momentos de suspense; ajuste.json corrige fala mal alinhada
+#     confira o fim: o áudio pode vir cortado (custo alto, frases rápidas demais no final)
 # 3. escreva episodios/3d-CODIGO/ep.js
 W3=420 LARG=215 COL=9 node render.cjs --fotos 3d-CODIGO planos /tmp/f.jpg      # 1 foto por plano: OLHE e corrija até ficar bom
 W3=420 COL=8 node render.cjs --fotos 3d-CODIGO 1.0,1.1,1.2,1.3 /tmp/s.jpg      # quadros seguidos: confira o movimento
 nohup node render.cjs 3d-CODIGO /tmp/cru.mp4 > /tmp/r.log 2>&1 &               # ~1,6 s por quadro: 90 s de vídeo = ~75 min
-python3 som.py ../episodios/3d-CODIGO emocao|aventura ; python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
+python3 som.py ../episodios/3d-CODIGO emocao|aventura|terror|sonho ; python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
 ```
 Se o render cair, refaça só o trecho: `node render.cjs EP parte.mp4 T0 T1` e junte com concat.
 
@@ -32,3 +35,8 @@ Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia');
 - Rosto acima da legenda (y 1440). Confira nas fotos: rosto cortado, objeto na frente do rosto, placa cortada.
 - Personagens e lugares NOSSOS: nunca copiar boneco, roupa, logo ou nome de jogo, anime, marca ou pessoa real. O Pipo tem topete em "?", moletom laranja com estrela e tênis amarelo.
 - **Desde 26/12 (pedido do Pietro):** só a história. Sem pedir nada, sem cartões de escolha, sem texto ou efeito que a cena não peça. Um narrador só. 12h = história em 2 partes (uma por dia), 18h = história fantasiosa única, 2 a 3 min cada. Modelos: roteiros/2612-12, 2712-12 e 2612-18.
+- **Fundo é parte da história.** `lugares.js` tem praça antiga, prefeitura, poço, estação, cofre, parede de fechaduras, padaria, ladeira, ponte, morro do sol, vila, serra. Todo plano tem 3 camadas (perto, meio, longe) e algo se mexendo. Céu vazio não passa: use `serra`, prédios, montanhas ou nuvens.
+- **Peça especial:** todo vídeo ganha criatura, item e lugar feitos só para ele.
+- **Abraço:** sempre `abracados(t,alto,baixo,{x,z})` (bonecos.js). Pose 'abraco' com os dois de frente parece beijo.
+- **Terror:** climas `terror` (noite), `sinistro` (dia estranho), `cova` (subterrâneo), `terrordentro` (dentro de casa) e trilha `terror`. Luz perto do rosto (menos de 4 unidades) com intensidade até 15, senão estoura.
+- `povinho(s,{n,pos,ry,pula,bracos,vela})` = multidão leve, até centenas. Não ponha gente entre a câmera e o herói.
