@@ -1,0 +1,6 @@
+import {cena,S} from './nucleo.js';import * as E from './cenarios.js';import * as L from './lugares.js';import * as F from './festa.js';import {boneco,ELENCO,figurante} from './bonecos.js';
+const v=(k,mk,A=[0,4.4,14],B=[0,3.4,0])=>()=>{const s=cena(k,{raio:15});E.chao(s);const f=mk(s);return{s,f:(t,c)=>{f?.(t,c);c.faz(t,0,{p:A,a:B,f:42},undefined,{abre:.3,foco:[0,3,0]})}}};
+export default{
+baloes:v('dia',s=>{const b=F.barracaBaloes(s);b.position.z=-1;const q=boneco(s,L.ELENCO26.nina);const c=F.baloes(s,{n:46,s:.7});return t=>{q.poe(t,{x:-3,z:1.5,pose:'cima'});c.position.set(-2.4,4.2,1.6);c.userData.poe(t);b.userData.cacho.userData.poe(t)}},[0,5,17],[0,4.5,0]),
+coreto:v('dia',s=>{const c=F.coreto(s);c.position.z=-2;return t=>c.userData.poe(t)},[0,5,18],[0,4,0]),
+coisas:v('dia',s=>{const tr=F.trave(s);tr.position.set(-4,0,-4);F.piscina(s).position.set(4,.2,-3);const vv=F.ventilador(s,{s:.8});vv.position.set(-6,0,2);const g=F.gato(s);g.position.set(-1,0,3);F.sacoPimenta(s).position.set(1,0,3);F.travesseiro(s).position.set(3,.3,4);F.meia(s).position.set(5,.2,4);F.bolo(s).position.set(0,0,5.5);const l=F.lenco(s);l.position.set(-3,1,5);const q=boneco(s,figurante(40));F.narizVermelho(q);const o=F.onda(s,{rmax:4});o.position.set(6,3,0);return(t,c)=>{q.poe(t,{x:6.2,z:2,ry:-.4});vv.userData.poe(t);o.userData.poe(.5,c.c)}},[0,6,19],[0,2,0])};

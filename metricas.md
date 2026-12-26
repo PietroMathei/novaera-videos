@@ -61,3 +61,4 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-22 12h | Nesta Cidade (fórmula nova) | As letras que fogem | erro (limite) | 552 | 30 | 821 | 17 | 0 | 0 / 1 | grátis |
 | 2026-12-22 18h | Nesta Cidade (fórmula nova) | O varal da vó | 1089 | 140 | 19 | 411 | 9 | 1 | 0 / 0 | grátis |
 | 2026-12-23 18h | Nesta Cidade (fórmula nova) | O nariz que pisca | 1035 | 135 | 18 | 388 | 10 | 1 | 0 / 0 | grátis |
+| 2026-12-24 18h | Nesta Cidade (fórmula nova) | A mãe que sumia das fotos | 1046 | 285 | 22 | 455 | 14 | 0 | 0 / 1 | grátis |

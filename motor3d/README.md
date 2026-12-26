@@ -26,9 +26,14 @@ Plano: `p(linha, 0 | 'palavra' | ['palavra',n], ({D,em})=>{ const s=cena('dia');
 - `cenarios.js`: rua, parque, quarto, cozinha, mercado, escola, cidade, móveis, carro, objetos, efeitos (folhas, chuva, neve, confete, poeira, coracoes, faiscas, vapor).
 - `mundos.js`: castelo, arena, floresta (mágica), masmorra, praia, nevada, espaço, sala de aula, golem, dragão, espada, baú, portal, `placar` (número na cabeça), `barraVida`, `placaGigante`, `multidao`.
 - `criaturas.js`: solVivo, luaViva, chapeu, caneca, felino (pedra, leoa, filhote), chave, portaGigante, gruta, morroSol, olho.
+- `panorama.js` (26/12, OBRIGATÓRIO em cena externa): `vale(s,{noite,mirante})` = cidade inteira com centenas de casas, avenida, rio, carros, encostas e 3 filas de montanhas, vista de cima ou de um morrão (`s.topo`, `s.alt(x,z)`); `encosta(s)` = avenida, morro de casinhas e montanhas atrás da praça; `casinhas`, `arvoredo`, `montanhas`, `muitos` (malha repetida barata), `nuvensAltas`. Use com `cena(clima,{nuvens:false,extra:{nd:[90,520]}})` e `L.praca(s,{morros:0})`. Teste: `teste_panorama.js`.
+- `festa.js` (27/12): baloes (cacho de mil balões, nó na origem), barracaBaloes, coreto (banda, notas; dir -1 = ao contrário), trave + bolaFutebol, piscina (tanque com frente de vidro), ventilador do circo, gato, sacoPimenta, travesseiro, meia, lenco, bolo, narizVermelho(boneco), onda (bolha do espirro que volta o tempo) e rebobina (HUD do tempo voltando). Teste: `node render.cjs --teste teste_festa.js baloes:1,coreto:1,coisas:1 /tmp/t.jpg`.
 - `catalogo.js`: fotos de tudo. **A cada episódio, some à biblioteca pelo menos 1 cenário e 2 objetos ou criaturas novos** e registre aqui.
 
 ## Qualidade (o que o Pietro cobra)
+- **Escala e profundidade (pedido dele em 26/12, sobre o morro do seu Amaro: "parecia só um morrinho... tem que ter a cidade lá embaixo, no fundo, com profundidade"):** cada cenário tem que ter o tamanho que a história conta. Se sobe um morrão, mostre a subida e a cidade pequena lá embaixo. Se voa, câmera do alto com a cidade no chão. Nunca uma parede reta de fundo.
+- **O que a fala diz tem que aparecer** (a meia, a bola no gol, o lenço). Rosto de quem se abraça visível. Confira COMEÇO, MEIO e FIM de cada plano (15%, 62%, 93% do tempo) em fotos de pelo menos 280 px: em 26/12 isso pegou câmera atravessando o teto e bola que não entrava.
+- **De vez em quando, roteiro no estilo "gigante":** ver `roteiros/ESTILO-GIGANTE.md`.
 - Tudo se mexe com peso: chega com `mola`, cai com `queda`, pula com `salto`; ninguém nasce parado na pose. Câmera sempre andando (dolly, giro, por baixo, por cima), com foco no personagem e fundo desfocado.
 - Plano de 0,8 a 3 s. Cada fala vira uma AÇÃO vista, não um boneco falando. Closes em no máximo 1/3.
 - Luz conta a história: noite sempre com uma luz quente perto do rosto; nada de rosto escuro.
