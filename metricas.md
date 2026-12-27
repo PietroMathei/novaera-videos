@@ -62,3 +62,5 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-22 18h | Nesta Cidade (fórmula nova) | O varal da vó | 1089 | 140 | 19 | 411 | 9 | 1 | 0 / 0 | grátis |
 | 2026-12-23 18h | Nesta Cidade (fórmula nova) | O nariz que pisca | 1035 | 135 | 18 | 388 | 10 | 1 | 0 / 0 | grátis |
 | 2026-12-24 18h | Nesta Cidade (fórmula nova) | A mãe que sumia das fotos | 1046 | 285 | 22 | 455 | 14 | 0 | 0 / 1 | grátis |
+| 2026-12-25 12h | Nesta Cidade 3D (1min33) | A luz da varanda | só TT/IG | 1968 | 38 | 389 | 19 | 0 | 2 / 7 | CapCut +15% |
+| 2026-12-25 18h | Nesta Cidade 3D (1min23) | A última vez no colo | 7747 | 2209 | 38 | 440 | 22 | 2 | 0 / 4 | CapCut +15% |
