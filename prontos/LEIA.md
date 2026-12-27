@@ -1,4 +1,5 @@
 ## DECISÕES DO PIETRO QUE VALEM PARA AS EXECUÇÕES (leia primeiro)
+- **YouTube em 28/12 às 18h: agende às 18:10 (não 18:00).** A parte 2 da chave foi agendada no YouTube para 27/12 às 18:05 (pedido do Pietro, ele já postou a parte 1 lá à mão). O Buffer só deixa 1 post a cada 24 h no YouTube; às 18:00 do dia 28 daria erro. TikTok e Instagram continuam às 18:00.
 - **27/12 às 18h: SEM VÍDEO.** Em 26/12 à noite ele disse: "Se eu te mandei narração, pode gerar o das 18h do 27/12, se não, não crie e nem poste. Deixa pra outro dia." Ele não tinha mandado. **Não produza, não poste e não avise que faltou.** O das 12h de 27/12 já está agendado no Buffer.
 - **28/12 (12h e 18h):** narrações dele já em vozes/2812-12 e vozes/2812-18, conferidas e completas (1min50 e 2min06 com prepara_natural.py). Produzir na noite de 27/12.
 - **29/12 às 18h: "O espirro que volta o tempo"** (era o de 27/12). Animação pronta e revisada em episodios/3d-2912-18; só falta a narração dele. Com o áudio: prepara_natural.py, fotos rápidas de conferência, render em 1080 e som "aventura".
