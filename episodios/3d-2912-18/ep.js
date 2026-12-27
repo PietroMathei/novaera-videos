@@ -1,4 +1,4 @@
-// O ESPIRRO QUE VOLTA O TEMPO — Nesta Cidade 2712-18 — história única, fantasia engraçada/emocionante
+// O ESPIRRO QUE VOLTA O TEMPO — Nesta Cidade 2912-18 — história única, fantasia engraçada/emocionante (animação PRONTA e revisada em 26/12; falta só a narração do Pietro: prepara_natural.py e render em 1080)
 import {T,S,C,PI,lerp,clamp,io,out,inn,mola,treme,queda,salto,ruido,cena,mat,luzm,bloco,cil,bola,plano,tubo,grupo,texto,lampadaLuz} from '/nucleo.js';
 import {boneco as B,ELENCO,figurante,abracados} from '/bonecos.js';
 import * as E from '/cenarios.js';import * as K from '/criaturas.js';import * as L from '/lugares.js';import * as F from '/festa.js';import * as W from '/panorama.js';
