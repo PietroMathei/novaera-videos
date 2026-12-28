@@ -64,3 +64,5 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-24 18h | Nesta Cidade (fórmula nova) | A mãe que sumia das fotos | 1046 | 285 | 22 | 455 | 14 | 0 | 0 / 1 | grátis |
 | 2026-12-25 12h | Nesta Cidade 3D (1min33) | A luz da varanda | só TT/IG | 1968 | 38 | 389 | 19 | 0 | 2 / 7 | CapCut +15% |
 | 2026-12-25 18h | Nesta Cidade 3D (1min23) | A última vez no colo | 7747 | 2209 | 38 | 440 | 22 | 2 | 0 / 4 | CapCut +15% |
+| 2026-12-26 12h | Nesta Cidade 3D 2 partes (2min00) | A chave que não abria nada (parte 1) | 8317 (postado à mão pelo Pietro) | 22000 | 81 | 453 | 33 | 5 | 15 / 62 | Pietro natural |
+| 2026-12-26 18h | Nesta Cidade 3D única (2min57) | O empurrador do sol | 27600 | 4410 | 69 | 486 | 36 | 1 | 3 / 6 | Pietro natural |

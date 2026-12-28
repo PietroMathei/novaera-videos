@@ -34,3 +34,27 @@ export function portaGigante(p,{h=16,l=10}={}){const g=grupo(p),pd=mat('#fff',{t
 export function gruta(s,{r=17,riscos=1}={}){const pd=mat('#fff',{t:'pedra|#4b4664|#38334f',rx:9,ry:5,roughness:1,side:T.BackSide}),w=new T.Mesh(new T.CylinderGeometry(r,r,34,40,1,true),pd);w.position.y=17;w.receiveShadow=true;s.add(w);const c=E.chao(s,'pedra|#5a5474|#48425f',7);const rn=sorteio(9);for(let i=0;i<34;i++){const a=2.0+i*.16,d=bloco(s,mat('#fff',{t:'pedra|#6f6888|#575071',roughness:.95}),3.4,.45,1.5,S(a)*(r-1.8),i*.55,C(a)*(r-1.8),.1);d.rotation.y=a+PI/2}for(let i=0;i<14;i++){const a=rn.entre(-2.6,2.6),k=new T.Mesh(new T.ConeGeometry(rn.entre(.5,1.1),rn.entre(1.4,3.4),7),mat('#5f5878',{roughness:1}));k.position.set(S(a)*(r-2),1,-C(a)*(r-3));k.castShadow=true;s.add(k)}if(riscos)for(let i=0;i<60;i++){const a=PI+.55+(i%15)*.035+Math.floor(i%15/5)*.03,y=2+Math.floor(i/15)*1.1;const b=bloco(s,mat('#d9d2ea'),.07,.7,.05,S(a)*(r-.12),y,C(a)*(r-.12),0);b.rotation.y=a;b.rotation.z=(i%5==4)?.9:.06}for(const a of[2.3,3.98]){const x=S(a)*(r-1.2),z=C(a)*(r-1.2);cil(s,mat('#6b4630'),.12,.08,1.5,x,3.4,z);bola(s,luzm('#ffa53a',3),.3,x,5.2,z,1,1.6,1);lampadaLuz(s,'#ff9a3c',55,20,x*.9,5.4,z*.9)}return s}
 // MORRO do sol: pedra no topo, cidade lá embaixo
 export function morroSol(s,{noite=1}={}){const m=mat('#fff',{t:noite?'grama|#4f7f6a|#3c6757':'grama|#84d05c|#62ab42',rx:9,ry:9,roughness:.95});const b=bola(s,m,22,0,-22,-2,1.25,1,1);b.receiveShadow=true;const rn=sorteio(4);for(let i=0;i<46;i++){const x=rn.entre(-46,46),z=rn.entre(-60,-30),h=rn.entre(2,6),g=grupo(s,x,-15,z);bloco(g,mat(rn.de(['#d98a6a','#e0b06a','#8aa0c8','#b98ac0'])),3,h,3,0,0,0,.1);const t=new T.Mesh(new T.ConeGeometry(2.6,1.8,4),mat(rn.de(['#a8483c','#6a4a8a','#3f6f8a'])));t.position.y=h+.9;t.rotation.y=PI/4;g.add(t);if(noite)for(const a of[-.7,.7])bloco(g,luzm('#ffcf73',2.2),.6,.8,.1,a,h*.45,1.5,.03)}for(let i=0;i<5;i++)E.arvore(s,[-9,-7,8.5,10.5,-11][i],[-6,-10,-7,-3,-2][i],{s:.9,semente:i+2,cor:noite?'#4a8a6a':'#6bbf4a'}).position.y=-1.8-(i%3)*.7;return s}
+
+// ---- 29/12 (O espelho atrasado, parte 2) ----
+// mão de pedra, papel e tesoura: maoJogo(pai,'#cor da pele'); g.userData.tipo('pedra'|'papel'|'tesoura'|'fechada')
+export function maoJogo(p,pele='#eeb083',{s=1}={}){const g=grupo(p),m=mat(pele,{roughness:.6});g.scale.setScalar(s);
+ const punho=bloco(g,m,.62,.56,.5,0,-.28,0,.16);const ded=[0,1,2,3].map(i=>{const d=grupo(g,-.22+i*.148,.26,0);bloco(d,m,.13,.5,.16,0,0,0,.06);return d});
+ const pol=grupo(g,-.34,-.02,.08);bloco(pol,m,.15,.36,.15,0,0,0,.06);pol.rotation.z=.6;
+ g.userData.tipo=(k)=>{const ab=k=='papel'?[1,1,1,1]:k=='tesoura'?[1,1,0,0]:[0,0,0,0];ded.forEach((d,i)=>{d.scale.y=ab[i]?1:.25;d.position.y=ab[i]?.26:.02;d.rotation.z=k=='tesoura'?(i==0?.28:i==1?-.28:0):0});pol.rotation.z=k=='papel'?1.0:.6};g.userData.tipo('pedra');return g}
+// televisão antiga de tubo, com chuvisco ou imagem: tvAntiga(p); g.userData.poe(t,liga)
+export function tvAntiga(p,{s=1}={}){const g=grupo(p);g.scale.setScalar(s);const cx=mat('#8a5a34',{t:'tabua|#8a5a34|#6e4426',rx:1,ry:1});
+ bloco(g,cx,2.6,2.0,1.8,0,.9,0,.25);for(const x of[-1,1])bloco(g,mat('#3a2a20'),.12,.9,.12,x*1,0,0,.04);
+ const tela=bloco(g,luzm('#9ad8ff',1.6),1.8,1.4,.06,-.2,1.2,.9,.22);bloco(g,mat('#2a221c'),.4,1.4,.05,1.0,1.2,.9,.05);for(let i=0;i<2;i++)cil(g,mat('#d9a23a',{metalness:.6}),.1,.1,.08,1.0,1.6-i*.4,.92,12).rotation.x=PI/2;
+ for(const a of[-1,1]){const an=cil(g,mat('#cfd8e0',{metalness:.8}),.03,.03,1.8,a*.3,2.9,0,6);an.rotation.z=a*.5}
+ const luz=lampadaLuz(g,'#9ad8ff',6,7,-.2,1.6,2);
+ g.userData.poe=(t,liga=1)=>{const k=liga?.7+.3*Math.abs(Math.sin(t*37)*Math.sin(t*13)):0;tela.material.emissiveIntensity=k*1.8;luz.intensity=k*7;tela.material.color.setHSL((t*.13)%1,.55,.6)};return g}
+// pudim com calda (prato incluso)
+export function pudim(p,{s=1}={}){const g=grupo(p);g.scale.setScalar(s);cil(g,mat('#f4f8fb',{roughness:.3}),1.0,.85,.12,0,0,0,24);
+ const c=cil(g,mat('#f2c35a',{roughness:.35}),.62,.78,.8,0,.12,0,24);cil(g,mat('#8a3a12',{roughness:.15,metalness:.1}),.6,.64,.14,0,.92,0,24);
+ for(let i=0;i<6;i++)bloco(g,mat('#8a3a12',{roughness:.15}),.1,.45+.15*(i%2),.1,.66*Math.cos(i*1.05),.5,.66*Math.sin(i*1.05),.05);return g}
+// "o comprido": vulto alto e magro de olhinhos brancos (de 2812-12); g.userData.poe(t,{anda,fareja})
+export function comprido(p,k=1){const g=grupo(p),m=new T.MeshStandardMaterial({color:'#1c1f2a',roughness:.8});g.scale.setScalar(k);const tr=grupo(g,0,1.6,0);
+ bloco(tr,m,.9,6.4,.6,0,0,0,.3);const cab=grupo(tr,0,6.4,0);bloco(cab,m,1.1,1.5,.9,0,0,0,.45);const O=[-1,1].map(x=>bola(cab,luzm('#f4f8ff',6),.09,x*.24,.8,.46,1,1.6,.5));
+ const BR=[-1,1].map(x=>{const a=grupo(tr,x*.6,6.0,0);bloco(a,m,.28,5.8,.28,0,-5.8,0,.12);a.rotation.z=x*.06;return a});const PE=[-1,1].map(x=>{const a=grupo(g,x*.25,1.8,0);bloco(a,m,.34,2.0,.34,0,-1.8,0,.1);return a});
+ g.userData.olhos=O;g.userData.bE=BR[0];g.userData.bD=BR[1];
+ g.userData.poe=(t,{anda=0,fareja=0}={})=>{PE.forEach((a,i)=>a.rotation.x=anda*.4*Math.sin(t*4+i*PI));BR.forEach((a,i)=>a.rotation.x=anda*.3*Math.sin(t*4+i*PI+PI)-fareja*.9);tr.rotation.x=fareja*.85;cab.rotation.x=fareja*.4+.12*fareja*Math.sin(t*9);cab.rotation.y=fareja*.35*Math.sin(t*1.7)};return g}
