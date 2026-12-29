@@ -1,0 +1,13 @@
+import {T,S,C,PI,cena,mat,luzm,bloco,cil,bola,plano,grupo,lampadaLuz} from './nucleo.js';
+import {boneco as B,ELENCO} from './bonecos.js';import * as E from './cenarios.js';import * as K from './criaturas.js';import * as L from './lugares.js';import * as N from './noite.js';
+const CAIO={pele:'escura',cabelo:'cacheado',cor:'preto',olho:'#5a3a22',roupa:'camiseta',camisa:'#5fc08a',camisa2:'#fff',calca:'#5a63d8',sapato:'#f4f1ea',crianca:1,altura:.84,semente:41};
+export default{
+ foto(){const s=cena('dia',{raio:9,nuvens:false,extra:{sat:1.25}});const fu=new T.Mesh(new T.PlaneGeometry(80,60),new T.MeshBasicMaterial({color:'#1f5fe0',fog:false}));fu.position.set(0,3,-8);s.add(fu);
+  const d=new T.Mesh(new T.CircleGeometry(1.92,64),new T.MeshBasicMaterial({color:'#ffc928',fog:false}));d.position.set(0,2.62,-1.2);s.add(d);for(let i=0;i<14;i++){const g=grupo(s,0,2.62,-1.3);g.rotation.z=i*PI/7;const k=new T.Mesh(new T.ConeGeometry(.42,.7,3),new T.MeshBasicMaterial({color:'#ffc928',fog:false}));k.position.y=2.42;k.scale.z=.05;g.add(k)}
+  const q=B(s,ELENCO.pipo);return{s,f:(t,c)=>{q.poe(t,{x:0,z:0,ry:-.12,pose:'idle',cara:'feliz',olha:[.1,0],parado:1});c.faz(0,0,{p:[.25,3.0,7.4],a:[.0,2.72,0],f:27},undefined,{mao:0,abre:.02});c.cine=0}}},
+ banner(){const s=cena('tarde',{raio:26,foco:[0,2,0],extra:{topo:'#2f6fe0',hor:'#ffb95e',sat:1.3,nd:[70,260],si:3.5,dir:[-7,8,10]}});L.campoVila(s,{rio:0});for(let i=0;i<8;i++)E.casa(s,(i<4?-1:1)*(33+(i%4)*8.4),-15-(i%2)*4,{cor:['#ffd27a','#8fd0c8','#f7b7cf','#a9c8ff'][i%4]});
+  const m=N.mariposa(s,{s:1.7});m.position.set(-8.5,12,-9);m.rotation.set(.75,.35,.08);m.userData.poe(1,{vel:1,amp:.1,base:.2,boca:.3});
+  const g=L.galo(s,1.55),p=B(s,ELENCO.pipo),o=K.solVivo(s,{r:1.25}),f=B(s,L.ELENCO26.prefeito),pd=B(s,L.ELENCO26.padeiro),v=B(s,ELENCO.vo),c0=B(s,CAIO),n=B(s,L.ELENCO26.nina),le=K.felino(s,{tipo:'leoa',s:1.25}),va=L.vaca(s,1.15);
+  return{s,f:(t,c)=>{g.position.set(-7.55,0,1.4);g.rotation.y=.5;p.poe(t,{x:-5.35,z:2,ry:.25,pose:'acenar',cara:'feliz',olha:[.3,0]});o.position.set(5.2,2.35,2);o.userData.poe(t,{humor:1});o.children.forEach(k=>{if(k.isPointLight)k.intensity=1.5});f.poe(t,{x:10.6,z:.6,ry:-.25,pose:'orgulho',cara:'esperto'});
+   pd.poe(t,{x:-10.4,z:.8,ry:.3,pose:'idle',cara:'sorriso'});v.poe(t,{x:-13,z:.6,ry:.35,pose:'acenar',cara:'feliz'});c0.poe(t,{x:7.8,z:1.8,ry:-.3,pose:'cima',cara:'rindo'});le.position.set(13.6,0,.2);le.rotation.y=-.5;le.userData.poe(t,{});n.poe(t,{x:-15.6,z:1,ry:.4,pose:'festa',cara:'rindo'});va.position.set(17.4,0,0);va.rotation.y=-.7;
+   c.faz(0,0,{p:[0,3.9,23.6],a:[0,3.05,1],f:36},undefined,{mao:0,abre:.08,foco:[0,2,2]});c.cine=0}}}};

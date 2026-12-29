@@ -1,0 +1,10 @@
+import {T,S,C,PI,cena,mat,bloco,grupo,lampadaLuz} from './nucleo.js';
+import {boneco as B,ELENCO} from './bonecos.js';import * as E from './cenarios.js';import * as K from './criaturas.js';import * as L from './lugares.js';import * as N from './noite.js';
+const capa=(o)=>()=>{const s=cena('breu',{raio:14,nuvens:false,extra:{estrelas:.001,ai:.95,si:.9,topo:'#050a26',hor:'#1c2c74',nev:'#101a4a',nd:[40,200],sat:1.25}});L.campoVila(s,{noite:1,rio:0});N.luzes(s)(0);
+ const q=B(s,ELENCO.pipo),g=K.solVivo(s,{r:.66}),m=N.mariposa(s,{s:o.ms||2.3});E.brilho(s,'#ffb040',4.6,o.x-.2,1.4,6.4).material.opacity=.3;const l=lampadaLuz(s,'#ffb040',9,14,o.x-.6,1.4,7.6),r=lampadaLuz(s,'#7f9cff',90,30,o.x+5,8,-2),mz=lampadaLuz(s,'#a9b8ff',55,40,o.mx,8,2);
+ return{s,f:(t,c)=>{q.poe(t,{x:o.x,z:5.4,ry:-.12,pose:'segurar',cara:'susto',olha:[-.25,-.55]});q.bracoE.rotation.set(-1.0,0,-.12);q.bracoD.rotation.set(-1.0,0,.12);q.anteE.rotation.x=q.anteD.rotation.x=-.5;g.position.set(o.x-.15,1.72,7.0);g.userData.poe(t,{humor:-.35,luz:1,olha:[-.2,.8]});g.children.forEach(k=>{if(k.isPointLight)k.intensity=2.5});
+  m.position.set(o.mx,o.my,-6);m.rotation.set(.85,o.mr||0,o.mz||0);m.userData.poe(1.1,{vel:1,amp:.12,base:.2,boca:.75,cab:[o.cx||0,-.12]});
+  c.faz(0,0,{p:[0,2.9,14],a:[0,3.75,0],f:34},undefined,{mao:0,abre:.1,foco:[o.x,3,6]});c.cine=1},
+ hud:(g)=>{const gr=g.createLinearGradient(0,0,1100,0);gr.addColorStop(0,'rgba(3,5,24,.62)');gr.addColorStop(1,'rgba(3,5,24,0)');g.fillStyle=gr;g.fillRect(0,0,1100,1080);g.lineJoin='round';g.textAlign='left';g.textBaseline='alphabetic';
+  for(const[tx,y,z,cor]of o.txt){g.save();g.translate(70,y);g.rotate(-.035);g.font=`900 ${z}px Poppins`;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.shadowOffsetY=12;g.strokeStyle='#0b0a1c';g.lineWidth=z*.17;g.strokeText(tx,0,0);g.shadowColor='transparent';g.fillStyle=cor;g.fillText(tx,0,0);g.restore()}}}};
+export default{a:capa({x:2.35,ms:1.75,mx:-1.2,my:8.6,mr:.12,txt:[['10 ANOS',800,215,'#ffffff'],['SEM SOL',1000,215,'#ffd21f']]}),b:capa({x:2.45,mx:-1.0,my:8.7,ms:1.85,cx:.25,txt:[['QUEM',690,190,'#ffffff'],['ESCONDEU',845,150,'#ffffff'],['O SOL?',1015,190,'#ffd21f']]})};
