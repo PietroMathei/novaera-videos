@@ -66,3 +66,4 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-25 18h | Nesta Cidade 3D (1min23) | A última vez no colo | 7747 | 2209 | 38 | 440 | 22 | 2 | 0 / 4 | CapCut +15% |
 | 2026-12-26 12h | Nesta Cidade 3D 2 partes (2min00) | A chave que não abria nada (parte 1) | 8317 (postado à mão pelo Pietro) | 22000 | 81 | 453 | 33 | 5 | 15 / 62 | Pietro natural |
 | 2026-12-26 18h | Nesta Cidade 3D única (2min57) | O empurrador do sol | 27600 | 4410 | 69 | 486 | 36 | 1 | 3 / 6 | Pietro natural |
+| 2026-12-27 12h | Nesta Cidade 3D 2 partes (2min35) | A chave que não abria nada (parte 2) | 1175 (YouTube, 27/12 18:05) | 3900 | 64 | 189 | 16 | 2 | 6 / 13 | Pietro natural |
