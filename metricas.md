@@ -67,3 +67,14 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-26 12h | Nesta Cidade 3D 2 partes (2min00) | A chave que não abria nada (parte 1) | 8317 (postado à mão pelo Pietro) | 22000 | 81 | 453 | 33 | 5 | 15 / 62 | Pietro natural |
 | 2026-12-26 18h | Nesta Cidade 3D única (2min57) | O empurrador do sol | 27600 | 4410 | 69 | 486 | 36 | 1 | 3 / 6 | Pietro natural |
 | 2026-12-27 12h | Nesta Cidade 3D 2 partes (2min35) | A chave que não abria nada (parte 2) | 1175 (YouTube, 27/12 18:05) | 3900 | 64 | 189 | 16 | 2 | 6 / 13 | Pietro natural |
+
+## Balanço de 29/12: 3D (desde 25/12) contra os anteriores (Buffer, 29/12 à noite)
+Tempo médio dividido pela duração do vídeo = quanto do vídeo a pessoa vê, em média.
+| grupo | IG views | IG tempo/duração | TT views | TT tempo/duração | IG compart. |
+| --- | --- | --- | --- | --- | --- |
+| Antigos 2D, 07 a 20/12 (~150 s) | ~1.300 (mediana) | ~0,35 a 0,47 | 300 a 470 | ~0,15 a 0,23 | 0 ou 1 |
+| Fórmula curta 2D, 21 a 24/12 (90–110 s) | 135 a 552 | ~0,20 | 390 a 820 | ~0,10 a 0,15 | 0 |
+| 3D, partes 1 (chave 26/12, espelho 28/12) | 22.000 e 22.051 | 0,68 e 0,62 | 453 e 3.211 | 0,28 e 0,35 | 15 e 87 |
+| 3D, partes 2 (chave 27/12; espelho 29/12 só com 7 h) | 3.900 (e 2.047) | 0,41 (e 0,50) | 189 (e 194) | 0,10 | 6 (e 3) |
+| 3D, únicas e 25/12 (colo, varanda, sol, mão) | 1.968 a 4.410 | 0,39 a 0,46 | 105 a 486 | 0,17 a 0,27 | 0 a 3 |
+YouTube 3D: 7.747 (colo), 8.317 (chave p1, postado à mão), 27.600 (sol), contra ~1.100 a 1.400 antes. Parte 2 da chave: 1.175.
