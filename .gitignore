@@ -21,3 +21,6 @@ episodios/*/q*.jpg
 motor3d/node_modules/
 episodios/*/voz.wav
 episodios/*/*.mp4
+# voz grátis gerada (não é gravação do Pietro): não subir
+vozes/3012-12/
+vozes/3012-18/
