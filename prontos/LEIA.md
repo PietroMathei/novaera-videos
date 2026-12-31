@@ -7,7 +7,8 @@
 - **YouTube no Buffer travado (28/12):** o post de 28/12 18:10 falhou por limite diário e o de 29/12 18h foi recusado ("máximo de posts por dia: 0"). Não insista no mesmo dia; tente de novo no próximo e avise se continuar.
 - **YouTube bloqueado no plano grátis (29/12, manhã):** ao tentar agendar o de 29/12 18h, o Buffer respondeu "Automatic publishing to YouTube is not available on the Free plan right now". Não tente de novo até o Pietro resolver (mudar de plano ou postar à mão). TikTok e Instagram seguem normais.
 - **30/12 (12h e 18h): FEITOS em 29/12 à noite** com voz grátis (o Pietro não mandou áudio) e agendados no Buffer: 12h TikTok+Instagram, 18h TikTok+Instagram (YouTube bloqueado no plano grátis). Não agende de novo.
-- **31/12:** 12h = "A chuva pra cima", parte 2 (roteiros/3112-12.md); 18h = "O saco do ano velho" (roteiros/3112-18.md). Roteiros escritos e enviados ao Pietro em 29/12 para gravar.
+- **31/12 (12h e 18h): FEITOS em 30/12 à noite** com voz grátis (o Pietro não mandou áudio). 12h "A chuva pra cima" parte 2 agendado no Buffer (TikTok+Instagram); 18h "O saco do ano velho" (ver historico.md). Não agende de novo.
+- **IDEIA DO PIETRO (30/12, 19h30):** "nesta cidade, todos gravam 'nesta cidade'": a cidade onde todo mundo grava vídeo de nesta cidade, com vários exemplos (padeiro, prefeito, vó, cachorro, canais dark que ninguém sabe quem é), sempre engraçado, e a cidade vai se criando em volta disso. Usada nos roteiros de 01/01: 12h "O canal que ninguém sabe quem é" (parte 1, mistério engraçado; a parte 2 em 02/01 resolve: a torre do relógio é o canal dark e postou "amanhã, o Pipo some") e 18h "Todo mundo grava Nesta cidade" (comédia). Volte a esse universo de vez em quando.
 - **30/12 às 18h:** roteiro pronto, "A corrida das sombras" (roteiros/3012-18.md).
 - **Render mais rápido:** duas metades em paralelo (`node render.cjs EP a.mp4 0 72 1080` e `node render.cjs EP b.mp4 72 999 1080`), cerca de 75 min, e juntar com concat.
 
