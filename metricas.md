@@ -69,6 +69,8 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-27 12h | Nesta Cidade 3D 2 partes (2min35) | A chave que não abria nada (parte 2) | 1175 (YouTube, 27/12 18:05) | 3900 | 64 | 189 | 16 | 2 | 6 / 13 | Pietro natural |
 | 2026-12-28 12h | Nesta Cidade 3D 2 partes (1min58) | O espelho atrasado (parte 1) | só TT/IG | 22441 | 73 | 3223 | 42 | 7 | 89 / 106 | Pietro natural |
 | 2026-12-28 18h | Nesta Cidade 3D única (2min13) | A mão no meio da praça | erro (limite) | 3246 | 53 | 174 | 26 | 1 | 3 / 6 | Pietro natural |
+| 2026-12-29 12h | Nesta Cidade 3D 2 partes (2min15) | O espelho atrasado (parte 2) | bloqueado (plano grátis) | 2569 | 70 | 900 | 21 | 0 | 4 / 6 | grátis |
+| 2026-12-29 18h | Nesta Cidade 3D única (2min23) | O espirro que volta o tempo | bloqueado (plano grátis) | 1983 | 70 | 608 | 33 | 0 | 0 / 5 | grátis |
 
 ## Balanço de 29/12: 3D (desde 25/12) contra os anteriores (Buffer, 29/12 à noite)
 Tempo médio dividido pela duração do vídeo = quanto do vídeo a pessoa vê, em média.
