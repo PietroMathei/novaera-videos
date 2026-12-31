@@ -16,7 +16,8 @@ W3=420 COL=8 node render.cjs --fotos 3d-CODIGO 1.0,1.1,1.2,1.3 /tmp/s.jpg      #
 nohup node render.cjs 3d-CODIGO /tmp/cru.mp4 > /tmp/r.log 2>&1 &               # ~1,6 s por quadro: 90 s de vídeo = ~75 min
 python3 som.py ../episodios/3d-CODIGO sem ; python3 trilha.py ../episodios/3d-CODIGO ../trilhas/misterio-numbers.m4a .3   # trilha (estéreo, só 0:00–0:47 em loop, sem a voz da música, 1/3 da narração) só em mistério/suspense/terror leve (pedido do Pietro em 31/12)
    # SEM MÚSICA desde 31/12 (pedido do Pietro); emocao|aventura|terror|sonho só se ele pedir música de volta
- python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
+ python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK (agora também reprova quadro corrompido)
+python3 confere.py ARQUIVO_FINAL.mp4   # OK obrigatório antes de commitar e antes de postar (31/12: vídeo travado foi ao ar)
 ```
 Se o render cair, refaça só o trecho: `node render.cjs EP parte.mp4 T0 T1` e junte com concat.
 
