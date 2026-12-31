@@ -1,4 +1,4 @@
-"""Mix do episódio 3D: voz na frente, trilha animada baixinha e efeitos nos eventos de SONS (ep.js). Uso: python3 som.py PASTA [clima=emocao|aventura]"""
+"""Mix do episódio 3D: voz na frente, trilha animada baixinha e efeitos nos eventos de SONS (ep.js). Uso: python3 som.py PASTA [clima=emocao|aventura|sem]  (sem = sem música, PADRÃO desde 31/12)"""
 import sys,os,re,json,wave,subprocess
 import numpy as np
 P=sys.argv[1]; CL=sys.argv[2] if len(sys.argv)>2 else 'emocao'; SR=48000; T=json.load(open(P+'/tempo.json')); N=int((T['total'])*SR); rng=np.random.RandomState(3)
@@ -50,6 +50,7 @@ if CL=='sonho':
         c=((60,64,67,71),(57,60,64,67),(53,57,60,64),(55,59,62,65))[k%4]; d=5.2; t=t_(d); en=np.minimum(1,t/.9)*np.minimum(1,(d-t)/1.2); ad(sum(np.sin(2*np.pi*hz(m)*t)+.3*np.sin(2*np.pi*hz(m)*2.002*t) for m in c)*en*.05,q)
         for i in range(8): ad(mk(hz(c[(0,2,1,3,2,3,1,2)[i]]+12),1.3,.10,3.4),q+i*.55)
         q+=4.4; k+=1
+if CL=='sem' or os.environ.get('SEM_MUSICA'): mus[:]=0   # pedido do Pietro em 31/12: sem música, só voz e efeitos
 mus=mus[:N]; f=int(.5*SR); mus[-f:]*=np.linspace(1,.35,f); rms=lambda x:np.sqrt(np.mean(x**2)+1e-12); fala=voz[np.abs(voz)>.02]
 v=np.convolve(np.abs(voz),np.ones(4800)/4800,'same'); at=np.convolve(np.clip(v/.03,0,1),np.ones(9600)/9600,'same'); m=voz+mus/rms(mus)*rms(fala)*.24*(1-.5*at)+sfx[:N]*rms(fala)*1.15
 m=m/np.abs(m).max()*.9; o=wave.open('/tmp/mr.wav','wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((m*32767).astype(np.int16).tobytes()); o.close()

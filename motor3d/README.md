@@ -14,7 +14,8 @@ cd motor3d && npm i && pip install --break-system-packages edge-tts scipy
 W3=420 LARG=215 COL=9 node render.cjs --fotos 3d-CODIGO planos /tmp/f.jpg      # 1 foto por plano: OLHE e corrija até ficar bom
 W3=420 COL=8 node render.cjs --fotos 3d-CODIGO 1.0,1.1,1.2,1.3 /tmp/s.jpg      # quadros seguidos: confira o movimento
 nohup node render.cjs 3d-CODIGO /tmp/cru.mp4 > /tmp/r.log 2>&1 &               # ~1,6 s por quadro: 90 s de vídeo = ~75 min
-python3 som.py ../episodios/3d-CODIGO emocao|aventura|terror|sonho ; python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
+python3 som.py ../episodios/3d-CODIGO sem ;   # SEM MÚSICA desde 31/12 (pedido do Pietro); emocao|aventura|terror|sonho só se ele pedir música de volta
+ python3 monta.py ../episodios/3d-CODIGO /tmp/cru.mp4   # tem que imprimir OK
 ```
 Se o render cair, refaça só o trecho: `node render.cjs EP parte.mp4 T0 T1` e junte com concat.
 
