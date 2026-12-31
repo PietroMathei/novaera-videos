@@ -1,13 +1,13 @@
 """Põe a trilha de fundo (estéreo, sem mexer no som dela) por baixo do mix.wav já pronto (voz + efeitos, sem música).
 Uso: python3 trilha.py PASTA trilha.m4a [vol=.3]  -> PASTA/mix.wav (guarda o original em PASTA/mix_sem_trilha.wav)
-Volume = fração do volume médio da narração (pedido do Pietro: 1/4 a 1/3). Usa só os primeiros 50 s da trilha (CORTE=50) e repete em loop com fusão de 1,5 s,
+Volume = fração do volume médio da narração (pedido do Pietro: 1/4 a 1/3). Usa só os primeiros 47 s da trilha, antes da voz da música (CORTE=47) e repete em loop com fusão de 1,5 s,
 entra em 1 s e some nos 3 s finais; abaixa um pouco (-3 dB) enquanto o narrador fala, sem 'bombear'."""
 import sys,os,subprocess as sp,numpy as np,shutil
 P,TR=sys.argv[1:3]; VOL=float(sys.argv[3]) if len(sys.argv)>3 else .3; SR=48000
 src=P+'/mix_sem_trilha.wav'
 if not os.path.exists(src): shutil.copy(P+'/mix.wav',src)
 rd=lambda f:np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-']),np.float32).reshape(-1,2).astype(float)
-CORTE=float(os.environ.get('CORTE','50'))   # pedido do Pietro: depois dos 50 s a música fica estranha, então repete só os primeiros 50 s
+CORTE=float(os.environ.get('CORTE','47'))   # pedido do Pietro: só a parte sem voz (do 0:00 até no máximo 0:50; a voz da música entra aos 48 s), depois loop
 v=rd(src); t0=rd(TR)[:int(CORTE*SR)]; N=len(v); cf=int(1.5*SR); t=t0.copy()
 while len(t)<N: r=np.linspace(0,1,cf)[:,None]; t=np.concatenate([t[:-cf],t[-cf:]*(1-r)+t0[:cf]*r,t0[cf:]])
 t=t[:N].copy(); t[:SR]*=np.linspace(0,1,SR)[:,None]; t[-3*SR:]*=np.linspace(1,0,3*SR)[:,None]
