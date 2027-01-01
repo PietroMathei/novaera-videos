@@ -71,6 +71,9 @@ Junto com a abertura mudaram a duração e a escolha aos 5–12 s, então a caus
 | 2026-12-28 18h | Nesta Cidade 3D única (2min13) | A mão no meio da praça | erro (limite) | 3246 | 53 | 174 | 26 | 1 | 3 / 6 | Pietro natural |
 | 2026-12-29 12h | Nesta Cidade 3D 2 partes (2min15) | O espelho atrasado (parte 2) | bloqueado (plano grátis) | 2569 | 70 | 900 | 21 | 0 | 4 / 6 | grátis |
 | 2026-12-29 18h | Nesta Cidade 3D única (2min23) | O espirro que volta o tempo | bloqueado (plano grátis) | 1983 | 70 | 608 | 33 | 0 | 0 / 5 | grátis |
+| 2026-12-30 12h | Nesta Cidade 3D 2 partes (2min28) | A chuva pra cima (parte 1) | bloqueado (plano grátis) | 2461 | 75 | 567 | 33 | 0 | 3 / 6 | grátis |
+| 2026-12-30 18h | Nesta Cidade 3D única (2min26) | A corrida das sombras | bloqueado (plano grátis) | 2193 | 78 | 459 | 38 | 0 | 0 / 4 | grátis |
+| 2026-12-30 21h | Corte do sol 1/9 (1min08) | E se o sol nunca mais nascesse? (corte 1) | — | 1856 | 31 | 396 | 18 | 1 | 1 / 1 (TT: 20 compart.) | Pietro (Eleven) |
 
 ## Balanço de 29/12: 3D (desde 25/12) contra os anteriores (Buffer, 29/12 à noite)
 Tempo médio dividido pela duração do vídeo = quanto do vídeo a pessoa vê, em média.
